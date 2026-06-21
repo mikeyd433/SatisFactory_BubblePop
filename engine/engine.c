@@ -85,6 +85,15 @@ enum { P_DECAY = 0, P_BRIGHTNESS, P_CHARACTER, P_POP_DEPTH, P_POP_TIME,
 
 static int addr(const void* p) { return (int)(__UINTPTR_TYPE__)p; }
 
+/* Freestanding memset: at -O2 the optimizer lowers the buffer-clearing loops in
+ * sf_init() to a memset call. With -nostdlib there is no libc to provide it, so
+ * define it here or the wasm link fails with "undefined symbol: memset". */
+void* memset(void* dst, int c, __SIZE_TYPE__ n) {
+    unsigned char* p = (unsigned char*) dst;
+    while (n--) *p++ = (unsigned char) c;
+    return dst;
+}
+
 static unsigned rdU16(const unsigned char* p) { return (unsigned) p[0] | ((unsigned) p[1] << 8); }
 static unsigned rdU32(const unsigned char* p) {
     return (unsigned) p[0] | ((unsigned) p[1] << 8) | ((unsigned) p[2] << 16) | ((unsigned) p[3] << 24);
@@ -321,16 +330,25 @@ void sf_process(int numFrames) {
                     float s1 = (i0 + 1u < x->smpFrames) ? p[(i0 + 1u) * ch] : s0;
                     samp = (s0 + (s1 - s0) * frac) * x->smpGain;
                     x->smpPos += x->smpStep;
-                    if (x->smpPos >= (float) x->smpFrames) {
-                        if (x->smpLoopMode == 1u && x->smpLoopEnd > x->smpLoopStart) x->smpPos = (float) x->smpLoopStart;
-                        else x->smpActive = 0;
+                    /* Forward loop wraps at loopEnd (not the end of the sample); one-shots
+                       and invalid loop regions just play out and stop. Subtract the loop
+                       length so the fractional read position is preserved across the wrap. */
+                    if (x->smpLoopMode == 1u && x->smpLoopEnd > x->smpLoopStart) {
+                        if (x->smpPos >= (float) x->smpLoopEnd)
+                            x->smpPos -= (float) (x->smpLoopEnd - x->smpLoopStart);
+                    } else if (x->smpPos >= (float) x->smpFrames) {
+                        x->smpActive = 0;
                     }
                 } else x->smpActive = 0;
             }
 
-            /* synth uses the AD envelope; the sample plays its own natural one-shot.
-               Both scaled by velocity (amp). */
-            float voice = ((1.0f - mix) * synth * x->env + mix * samp) * x->amp;
+            /* Synth core always uses the AD envelope. A one-shot sample plays its full
+               natural length un-enveloped; a *looped* sample has no end and no note-off
+               to release it, so it rings out under the AD envelope instead (decay
+               controls the tail) and lets the voice terminate below. */
+            int   looping = (x->smpActive && x->smpLoopMode == 1u);
+            float smpEnv  = looping ? x->env : 1.0f;
+            float voice = ((1.0f - mix) * synth * x->env + mix * samp * smpEnv) * x->amp;
             s += voice;
 
             x->phase    += cinc; x->phase    -= (float) (int) x->phase;
@@ -338,8 +356,15 @@ void sf_process(int numFrames) {
             x->blipSemis *= x->blipCoef;
             if (x->stage == 0) { x->env += x->atkStep; if (x->env >= 1.0f) { x->env = 1.0f; x->stage = 1; } }
             else               { x->env *= x->decCoef; if (x->env < 1.0e-4f) x->env = 0.0f; }
-            /* voice dies only when the synth env is gone AND the sample has finished */
-            if (x->env <= 0.0f && !x->smpActive) x->active = 0;
+            /* A looped sample never ends on its own and never gets a note-off, so when
+               the AD envelope has fully decayed, release it here so the voice can free
+               (otherwise it would ring forever until voice-stolen). One-shots are left
+               to finish naturally. The voice dies once the env is gone and no sample
+               is still playing. */
+            if (x->env <= 0.0f) {
+                if (looping) x->smpActive = 0;
+                if (!x->smpActive) x->active = 0;
+            }
         }
 
         float wet = reverb_tick(s);
