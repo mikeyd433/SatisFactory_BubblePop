@@ -85,6 +85,15 @@ enum { P_DECAY = 0, P_BRIGHTNESS, P_CHARACTER, P_POP_DEPTH, P_POP_TIME,
 
 static int addr(const void* p) { return (int)(__UINTPTR_TYPE__)p; }
 
+/* Freestanding memset: at -O2 the optimizer lowers the buffer-clearing loops in
+ * sf_init() to a memset call. With -nostdlib there is no libc to provide it, so
+ * define it here or the wasm link fails with "undefined symbol: memset". */
+void* memset(void* dst, int c, __SIZE_TYPE__ n) {
+    unsigned char* p = (unsigned char*) dst;
+    while (n--) *p++ = (unsigned char) c;
+    return dst;
+}
+
 static unsigned rdU16(const unsigned char* p) { return (unsigned) p[0] | ((unsigned) p[1] << 8); }
 static unsigned rdU32(const unsigned char* p) {
     return (unsigned) p[0] | ((unsigned) p[1] << 8) | ((unsigned) p[2] << 16) | ((unsigned) p[3] << 24);
@@ -321,9 +330,14 @@ void sf_process(int numFrames) {
                     float s1 = (i0 + 1u < x->smpFrames) ? p[(i0 + 1u) * ch] : s0;
                     samp = (s0 + (s1 - s0) * frac) * x->smpGain;
                     x->smpPos += x->smpStep;
-                    if (x->smpPos >= (float) x->smpFrames) {
-                        if (x->smpLoopMode == 1u && x->smpLoopEnd > x->smpLoopStart) x->smpPos = (float) x->smpLoopStart;
-                        else x->smpActive = 0;
+                    /* Forward loop wraps at loopEnd (not the end of the sample); one-shots
+                       and invalid loop regions just play out and stop. Subtract the loop
+                       length so the fractional read position is preserved across the wrap. */
+                    if (x->smpLoopMode == 1u && x->smpLoopEnd > x->smpLoopStart) {
+                        if (x->smpPos >= (float) x->smpLoopEnd)
+                            x->smpPos -= (float) (x->smpLoopEnd - x->smpLoopStart);
+                    } else if (x->smpPos >= (float) x->smpFrames) {
+                        x->smpActive = 0;
                     }
                 } else x->smpActive = 0;
             }
