@@ -1,0 +1,16 @@
+{
+  "schema_version": "2.0.0",
+  "parameters": [
+    { "id": "decay",       "type": "float", "range": [0.0, 1.0], "default": 0.40, "assigned": false },
+    { "id": "brightness",  "type": "float", "range": [0.0, 1.0], "default": 0.55, "assigned": false },
+    { "id": "character",   "type": "float", "range": [0.0, 1.0], "default": 0.30, "assigned": false },
+    { "id": "pop_depth",   "type": "float", "range": [0.0, 1.0], "default": 0.35, "assigned": false },
+    { "id": "pop_time",    "type": "float", "range": [0.0, 1.0], "default": 0.30, "assigned": false },
+    { "id": "attack",      "type": "float", "range": [0.0, 1.0], "default": 0.05, "assigned": false },
+    { "id": "sample_mix",  "type": "float", "range": [0.0, 1.0], "default": 0.00, "assigned": false },
+    { "id": "vel_sense",   "type": "float", "range": [0.0, 1.0], "default": 0.50, "assigned": false },
+    { "id": "reverb_mix",  "type": "float", "range": [0.0, 1.0], "default": 0.22, "assigned": false },
+    { "id": "reverb_size", "type": "float", "range": [0.0, 1.0], "default": 0.50, "assigned": false },
+    { "id": "level",       "type": "float", "range": [0.0, 1.0], "default": 0.80, "assigned": false }
+  ]
+}
