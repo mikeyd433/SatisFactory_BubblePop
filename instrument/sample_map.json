@@ -1,0 +1,16 @@
+{
+  "schema_version": "2.0.0",
+  "declared_pcm_bytes": 274320,
+  "_note": "Per-colour bubble sounds: the palette maps each colour -> a distinct note that selects one sample. ONE map serves both pitch modes via the natural_pitch parameter (index 11): natural_pitch=0 (default) transposes each sample by (note - root_note); natural_pitch=1 plays every sample at its recorded pitch. Roots are 60 so colours spread in pitch when pitched. declared_pcm_bytes is editor-recomputed; samples should be mono.",
+  "zones": [
+    { "id": "zone_single", "sample": "samples/SinglePop.flac", "root_note": 60, "key_low": 67, "key_high": 67,
+      "vel_low": 1, "vel_high": 127, "loop_mode": "one_shot", "loop_start": null, "loop_end": null,
+      "start_trim": 0, "gain": 1.0, "choke_group": 0, "rr_group": 0, "rr_index": 0 },
+    { "id": "zone_triple", "sample": "samples/TriplePop.flac", "root_note": 60, "key_low": 62, "key_high": 62,
+      "vel_low": 1, "vel_high": 127, "loop_mode": "one_shot", "loop_start": null, "loop_end": null,
+      "start_trim": 0, "gain": 1.0, "choke_group": 0, "rr_group": 0, "rr_index": 0 },
+    { "id": "zone_big", "sample": "samples/BigPop.flac", "root_note": 60, "key_low": 57, "key_high": 57,
+      "vel_low": 1, "vel_high": 127, "loop_mode": "one_shot", "loop_start": null, "loop_end": null,
+      "start_trim": 0, "gain": 1.0, "choke_group": 0, "rr_group": 0, "rr_index": 0 }
+  ]
+}

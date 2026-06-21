@@ -1,0 +1,10 @@
+{
+  "schema_version": "2.0.0",
+  "declared_pcm_bytes": 18020,
+  "_note": "All bubbles play one sound (SinglePop). One zone covers every key. root_note 60 = natural pitch when the phone sends note 60; if colours still map to different notes this single sample will transpose (pitched to note). For identical pops regardless of colour, have the palette send a single fixed note.",
+  "zones": [
+    { "id": "zone_all", "sample": "samples/SinglePop.flac", "root_note": 60, "key_low": 0, "key_high": 127,
+      "vel_low": 1, "vel_high": 127, "loop_mode": "one_shot", "loop_start": null, "loop_end": null,
+      "start_trim": 0, "gain": 1.0, "choke_group": 0, "rr_group": 0, "rr_index": 0 }
+  ]
+}

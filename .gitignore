@@ -1,3 +1,4 @@
 # build artifacts (reproducible via engine/build_engine.ps1)
 engine/engine.wasm
 *.cwasm
+*.wav

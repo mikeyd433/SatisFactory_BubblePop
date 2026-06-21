@@ -18,7 +18,7 @@
 
 #define EXPORT(n) __attribute__((export_name(n)))
 
-#define NUM_PARAMS  11
+#define NUM_PARAMS  12
 #define PARAM_SLOTS 64
 #define MAX_FRAMES  8192
 #define MAX_VOICES  32
@@ -81,7 +81,7 @@ static float g_combFb = 0.84f;
 static const float g_damp = 0.2f, g_apFb = 0.5f, g_fixedGain = 0.015f;
 
 enum { P_DECAY = 0, P_BRIGHTNESS, P_CHARACTER, P_POP_DEPTH, P_POP_TIME,
-       P_ATTACK, P_SAMPLE_MIX, P_VEL_SENSE, P_REVERB_MIX, P_REVERB_SIZE, P_LEVEL };
+       P_ATTACK, P_SAMPLE_MIX, P_VEL_SENSE, P_REVERB_MIX, P_REVERB_SIZE, P_LEVEL, P_NATURAL_PITCH };
 
 static int addr(const void* p) { return (int)(__UINTPTR_TYPE__)p; }
 
@@ -260,8 +260,11 @@ void sf_note_on(int note, int velocity, int frameOffset) {
                 x->smpLoopStart = Z->loopStart;
                 x->smpLoopEnd   = Z->loopEnd;
                 x->smpPos       = (float) Z->startTrim;
-                x->smpStep      = ((float) Z->sampleRate / (float) g_sr)
-                                  * exp2_approx((float) (note - (int) Z->rootNote) * INV_12);
+                /* natural_pitch (param 11): on -> ratio 1 (recorded pitch); off -> transpose to note */
+                float pr = (g_params[P_NATURAL_PITCH] > 0.5f)
+                               ? 1.0f
+                               : exp2_approx((float) (note - (int) Z->rootNote) * INV_12);
+                x->smpStep      = ((float) Z->sampleRate / (float) g_sr) * pr;
                 break;
             }
         }
@@ -325,15 +328,18 @@ void sf_process(int numFrames) {
                 } else x->smpActive = 0;
             }
 
-            float voice = (1.0f - mix) * synth + mix * samp;
-            voice *= x->env * x->amp;
+            /* synth uses the AD envelope; the sample plays its own natural one-shot.
+               Both scaled by velocity (amp). */
+            float voice = ((1.0f - mix) * synth * x->env + mix * samp) * x->amp;
             s += voice;
 
             x->phase    += cinc; x->phase    -= (float) (int) x->phase;
             x->modPhase += minc; x->modPhase -= (float) (int) x->modPhase;
             x->blipSemis *= x->blipCoef;
             if (x->stage == 0) { x->env += x->atkStep; if (x->env >= 1.0f) { x->env = 1.0f; x->stage = 1; } }
-            else               { x->env *= x->decCoef; if (x->env < 1.0e-4f) { x->env = 0.0f; x->active = 0; } }
+            else               { x->env *= x->decCoef; if (x->env < 1.0e-4f) x->env = 0.0f; }
+            /* voice dies only when the synth env is gone AND the sample has finished */
+            if (x->env <= 0.0f && !x->smpActive) x->active = 0;
         }
 
         float wet = reverb_tick(s);
