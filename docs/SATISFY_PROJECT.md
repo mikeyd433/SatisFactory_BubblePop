@@ -21,9 +21,9 @@ BubblePop.satisfy/             project_schema_version 2.0.0
 │   └── assets/
 ├── visualizer/ vis_config.json  amp-reactive bindings (scale/emissive) → bubble.glb
 │   └── bubble.glb             procedural low-poly bubble (valid glTF 2.0)
-├── instrument/ sample_map.json        per-colour zones → sources/*.wav (A3/57, D4/62, G4/67)
-│   ├── sample_map.allsame.json        "every bubble = SinglePop" variant
-│   └── sources/              ← drop BigPop.wav / TriplePop.wav / SinglePop.wav here
+├── instrument/ sample_map.json        DEFAULT: one SinglePop zone (all keys) → sources/SinglePop.wav
+│   ├── sample_map.percolor.json       per-colour variant (add TriplePop/BigPop to enable)
+│   └── sources/SinglePop.wav  procedural pop, committed; drop TriplePop/BigPop here for per-colour
 ├── presets/    presets.json   6 factory presets (full 12-param snapshots)
 ├── bus.json                   names engine meter channel 0 → "amp"
 ├── physics.json               RESERVED placeholder
@@ -66,11 +66,13 @@ The canonical engine source + Windows build script live at the repo root (`engin
 `build_engine.ps1`). After any re-import, update `wasm.sha256` / `parameters.sha256` in
 `project.json` (the `drift_guard` block) so the editor can warn on drift.
 
-## Placeholders to fill before shipping
+## Status of the placeholders
 
-- **`instrument/sources/*.wav`** — original pops (mono). Not committed (`*.wav` is gitignored);
-  drop them in locally. Until then the sample layer is inert (which is the default anyway).
-- **UI skin assets** — `phone_ui/assets/` and `daw_ui/assets/` are empty; elements fall back to
-  default skins until you import art.
-- **`visualizer/bubble.glb`** — a working procedural placeholder; swap for final art (keep the
-  node name `Bubble` / material `BubbleSkin`, or update `vis_config.json`).
+- **Pop audio** — `sources/SinglePop.wav` is generated and committed; it's the **default** pop
+  (every bubble plays it, pitched to its note). Optional: add `TriplePop.wav` + `BigPop.wav` and
+  switch the project to `sample_map.percolor.json` for per-colour pops.
+- **UI skins** — intentionally left to the editor's built-in defaults; `phone_ui/assets/` and
+  `daw_ui/assets/` stay empty until you import art.
+- **`visualizer/bubble.glb`** — a working procedural placeholder; **final art to be supplied**
+  (`vis_config.json` flags `model_status: placeholder_pending_final_art`). Keep node `Bubble` /
+  material `BubbleSkin`, or update `vis_config.json` to match the final model.

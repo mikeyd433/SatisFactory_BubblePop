@@ -1,14 +1,8 @@
 {
   "schema_version": "2.0.0",
-  "_note": "PROJECT FORM: zones reference your ORIGINALS in sources/ (any format). At Export Bundle the editor transcodes sources/*.wav → samples/*.flac, remaps these paths, and recomputes declared_pcm_bytes. Per-colour map: each colour→note (see ../phone_ui/layout.json palette) selects one zone — A3/57=BigPop, D4/62=TriplePop, G4/67=SinglePop. One map serves both pitch modes via natural_pitch (param 11): 0 = transpose by (note − root_note); 1 = play at recorded pitch. Engine sample layer is mono; downmix sources to mono. Raise sample_mix (param 6) to hear it.",
+  "_note": "DEFAULT map (project form). One zone covers every key, so every bubble plays SinglePop — pitched to its note (natural_pitch=0) or at recorded pitch C4/60 (natural_pitch=1). Backed by sources/SinglePop.wav (committed). For per-colour sounds, switch to sample_map.percolor.json and add TriplePop/BigPop. At Export Bundle, sources/*.wav → samples/*.flac.",
   "zones": [
-    { "id": "zone_single", "sample": "sources/SinglePop.wav", "root_note": 60, "key_low": 67, "key_high": 67,
-      "vel_low": 1, "vel_high": 127, "loop_mode": "one_shot", "loop_start": null, "loop_end": null,
-      "start_trim": 0, "gain": 1.0, "choke_group": 0, "rr_group": 0, "rr_index": 0 },
-    { "id": "zone_triple", "sample": "sources/TriplePop.wav", "root_note": 60, "key_low": 62, "key_high": 62,
-      "vel_low": 1, "vel_high": 127, "loop_mode": "one_shot", "loop_start": null, "loop_end": null,
-      "start_trim": 0, "gain": 1.0, "choke_group": 0, "rr_group": 0, "rr_index": 0 },
-    { "id": "zone_big", "sample": "sources/BigPop.wav", "root_note": 60, "key_low": 57, "key_high": 57,
+    { "id": "zone_all", "sample": "sources/SinglePop.wav", "root_note": 60, "key_low": 0, "key_high": 127,
       "vel_low": 1, "vel_high": 127, "loop_mode": "one_shot", "loop_start": null, "loop_end": null,
       "start_trim": 0, "gain": 1.0, "choke_group": 0, "rr_group": 0, "rr_index": 0 }
   ]

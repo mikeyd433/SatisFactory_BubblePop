@@ -26,5 +26,6 @@
       "map": { "rate_deg_per_s": 18 }
     }
   ],
-  "_note": "Audio-reactive bindings read the live-data bus channel 'amp' (engine meter channel 0, per-block output peak; see ../bus.json). Swap bubble.glb for your own model — keep the node name 'Bubble' and material 'BubbleSkin', or update the targets above to match your model's names."
+  "model_status": "placeholder_pending_final_art",
+  "_note": "bubble.glb is a PROCEDURAL PLACEHOLDER pending final art (to be supplied by the author). It renders and reacts correctly, so the visualizer works as-is. When dropping in the final model, keep the node name 'Bubble' and material 'BubbleSkin', or update the targets above to match. Audio-reactive bindings read the live-data bus channel 'amp' (engine meter channel 0, per-block output peak; see ../bus.json)."
 }

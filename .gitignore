@@ -2,3 +2,6 @@
 engine/engine.wasm
 *.cwasm
 *.wav
+
+# ...but commit the .satisfy package's source audio (small procedural originals)
+!BubblePop.satisfy/instrument/sources/*.wav

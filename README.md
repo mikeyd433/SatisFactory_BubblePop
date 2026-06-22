@@ -40,6 +40,7 @@ The editor project is now assembled in **`BubblePop.satisfy/`**: the engine lane
 bubble field; DAW visualizer region + knobs), the amp-reactive visualizer, control-map,
 bus.json, and 6 factory presets. Drop the folder into the SatisFactory editor.
 
-Remaining (in-editor, not engine work): drop real pop audio into
-`BubblePop.satisfy/instrument/sources/`, import UI skin art + the final visualizer model, then
-Export Bundle (flatten + transcode + sign) and confirm audible in a DAW.
+A default `SinglePop.wav` ships with the package (every bubble plays it, pitched). Remaining
+(in-editor, not engine work): optionally add `TriplePop`/`BigPop` for per-colour pops, import UI
+skin art, and drop in the final visualizer model; then Export Bundle (flatten + transcode + sign)
+and confirm audible in a DAW.

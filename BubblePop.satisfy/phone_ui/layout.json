@@ -25,7 +25,7 @@
           { "id": "c_blue",   "color": "#1E88E5", "note": 67, "label": "G4", "sample": "SinglePop" },
           { "id": "c_purple", "color": "#8E24AA", "note": 69, "label": "A4", "sample": null }
         ],
-        "palette_note": "colour→note is UI-local (the field sends note_on directly; the engine never sees colour). 'sample' links a colour to a zone in ../instrument/sample_map.json — only audible when sample_mix > 0 and the named source exists. Notes 57/62/67 align with the BigPop/TriplePop/SinglePop zones."
+        "palette_note": "colour→note is UI-local (the field sends note_on directly; the engine never sees colour). With the DEFAULT sample_map.json (one SinglePop zone over all keys) every colour plays SinglePop pitched to its note when sample_mix > 0. The per-colour 'sample' hints (BigPop/TriplePop/SinglePop on notes 57/62/67) apply only after you switch to sample_map.percolor.json and add those pops to sources/."
       }
     },
     {

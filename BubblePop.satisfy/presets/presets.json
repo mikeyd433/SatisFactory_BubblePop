@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "_note": "Factory presets = full parameter snapshots (all 12 params, normalized 0..1, in engine order). 'Sample Pops' needs audio present in ../instrument/sources/ and sample_mix > 0 to be audible.",
+  "_note": "Factory presets = full parameter snapshots (all 12 params, normalized 0..1, in engine order). 'Sample Pops' is audible out of the box: the default sample_map.json is backed by sources/SinglePop.wav.",
   "default_preset": "default_pop",
   "presets": [
     {
@@ -36,7 +36,7 @@
     {
       "id": "sample_pops_natural",
       "name": "Sample Pops (Natural)",
-      "description": "Sample layer forward at recorded pitch — requires pop samples in ../instrument/sources/.",
+      "description": "Sample layer forward at recorded pitch (C4) — plays the bundled SinglePop on every bubble.",
       "values": { "decay": 0.40, "brightness": 0.55, "character": 0.30, "pop_depth": 0.20, "pop_time": 0.20, "attack": 0.02, "sample_mix": 0.85, "vel_sense": 0.50, "reverb_mix": 0.18, "reverb_size": 0.45, "level": 0.80, "natural_pitch": 1.00 }
     }
   ]

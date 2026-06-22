@@ -1,20 +1,25 @@
-# sources/ — original pop audio (project-only)
+# sources/ — original pop audio
 
-Drop your **original** pop recordings here. The zones in `../sample_map.json` reference
-these by filename:
+The zones in the instrument maps reference these by filename.
 
-| File | Used by | Note (per-colour map) |
+| File | Status | Used by |
 |---|---|---|
-| `BigPop.wav`    | `zone_big`    | A3 / note 57 |
-| `TriplePop.wav` | `zone_triple` | D4 / note 62 |
-| `SinglePop.wav` | `zone_single` (and every key in `sample_map.allsame.json`) | G4 / note 67 |
+| `SinglePop.wav` | **provided** (committed) | `sample_map.json` (default: every key) + `sample_map.percolor.json` `zone_single` (G4/67) |
+| `TriplePop.wav` | optional — add to enable per-colour | `sample_map.percolor.json` `zone_triple` (D4/62) |
+| `BigPop.wav`    | optional — add to enable per-colour | `sample_map.percolor.json` `zone_big` (A3/57) |
+
+`SinglePop.wav` is a procedural one-shot (mono, 48 kHz, root C4/60) — a pitched "bloop" with a
+short transient. It's the **default** pop: with `sample_map.json` every bubble plays it, pitched
+to its note (or at recorded C4 when `natural_pitch = 1`). Raise `sample_mix` (param 6) to hear it
+blended with the synth core.
+
+To get **per-colour** pops, drop in `TriplePop.wav` + `BigPop.wav` (mono recommended) and point
+the project at `sample_map.percolor.json`.
 
 Guidance:
 - **Mono** — the engine sample layer plays mono; downmix for best results.
-- Any format the editor can import; conversion to `samples/*.flac` happens only at **Export Bundle**.
-- These originals are **project-only** and lossless-kept; the bundle ships the transcoded FLAC instead.
-- The sample layer is **off by default** (`sample_mix = 0.00`). Raise `sample_mix` to blend it in.
+- Any importable format; conversion to `samples/*.flac` happens only at **Export Bundle**.
+- These originals are project-only and lossless-kept; the bundle ships the transcoded FLAC instead.
 
-> Note: this repo's root `.gitignore` excludes `*.wav`, so audio dropped here is **not committed to git**.
-> That is intentional — originals live with your working copy and are bundled by *Export Project* (zip),
-> not tracked in source control.
+> Note: the repo's root `.gitignore` excludes `*.wav` globally, but adds an exception for
+> `BubblePop.satisfy/instrument/sources/*.wav` so the default pop ships with the package.
