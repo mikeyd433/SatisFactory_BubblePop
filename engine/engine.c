@@ -273,7 +273,7 @@ void sf_note_on(int note, int velocity, int frameOffset) {
 }
 
 EXPORT("sf_note_off")
-void sf_note_off(int note, int velocity, int frameOffset) { (void) note; (void) velocity; (void) frameOffset; }
+void sf_note_off(int note, int frameOffset) { (void) note; (void) frameOffset; }
 
 EXPORT("sf_all_notes_off")
 void sf_all_notes_off(void) { for (int v = 0; v < MAX_VOICES; ++v) { g_voices[v].active = 0; g_voices[v].smpActive = 0; } }
