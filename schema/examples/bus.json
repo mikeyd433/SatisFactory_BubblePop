@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.0.0",
+  "channels": [
+    { "id": "amp", "name": "Output Amplitude", "source": "engine_output", "index": 0, "range": [0.0, 1.0] },
+    { "id": "band_lo", "name": "Low Band", "source": "engine_output", "index": 1, "range": [0.0, 1.0] },
+    { "id": "tilt_x", "name": "Tilt X", "source": "sensor", "sensor": "accel_x", "range": [-1.0, 1.0] },
+    { "id": "kick", "name": "Kick Event", "source": "ui_event" }
+  ]
+}

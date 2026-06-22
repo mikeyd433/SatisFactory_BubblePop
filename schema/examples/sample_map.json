@@ -1,0 +1,45 @@
+{
+  "schema_version": "2.0.0",
+  "declared_pcm_bytes": 8388608,
+  "zones": [
+    {
+      "id": "zone_000",
+      "sample": "samples/cough_soft.flac",
+      "root_note": 60,
+      "key_low": 60, "key_high": 60,
+      "vel_low": 1, "vel_high": 63,
+      "loop_mode": "one_shot",
+      "loop_start": null, "loop_end": null,
+      "start_trim": 0,
+      "gain": 1.0,
+      "choke_group": 0,
+      "rr_group": 0, "rr_index": 0
+    },
+    {
+      "id": "zone_001",
+      "sample": "samples/cough_hard.flac",
+      "root_note": 60,
+      "key_low": 60, "key_high": 60,
+      "vel_low": 64, "vel_high": 127,
+      "loop_mode": "one_shot",
+      "loop_start": null, "loop_end": null,
+      "start_trim": 12,
+      "gain": 0.9,
+      "choke_group": 1,
+      "rr_group": 0, "rr_index": 0
+    },
+    {
+      "id": "zone_002",
+      "sample": "samples/pad_sustain.flac",
+      "root_note": 48,
+      "key_low": 36, "key_high": 59,
+      "vel_low": 1, "vel_high": 127,
+      "loop_mode": "sustain",
+      "loop_start": 2048, "loop_end": 88200,
+      "start_trim": 0,
+      "gain": 1.0,
+      "choke_group": 0,
+      "rr_group": 0, "rr_index": 0
+    }
+  ]
+}

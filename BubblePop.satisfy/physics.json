@@ -1,5 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "_reserved": true,
-  "_note": "RESERVED placeholder (BUNDLE_SCHEMA_V2). BubblePop uses no physics; this file is kept for schema completeness and forward compatibility."
+  "objects": [],
+  "solvers": [],
+  "reserved": true
 }

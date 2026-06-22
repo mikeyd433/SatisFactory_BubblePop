@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://satisfactionplugins.dev/schemas/vis_config.v2.schema.json",
+  "title": "SatisFactory vis_config.json (v2.0.0)",
+  "description": "Visualizer-region bindings, cartridge era (schema v2.0.0). v2 extends v1: a binding may target a bus.json CHANNEL (engine output / sensor / event) in addition to a parameter — this is the audio-reactive path v1's parameter-only bindings could not express. Exactly one of parameter/channel is set (or both null when unassigned).",
+  "type": "object",
+  "required": ["schema_version", "regions"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "regions": {
+      "type": "object",
+      "description": "Map of visualizer_region element id -> region config.",
+      "additionalProperties": { "$ref": "#/$defs/region" }
+    }
+  },
+  "$defs": {
+    "range": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[min, max]. min > max inverts the mapping."
+    },
+    "region": {
+      "type": "object",
+      "required": ["model", "bindings"],
+      "additionalProperties": false,
+      "properties": {
+        "model": { "type": "string", "description": ".glb filename under visualizer/, matching the element's model field." },
+        "bindings": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/binding" }
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "required": ["target", "target_type", "parameter", "range"],
+      "additionalProperties": false,
+      "properties": {
+        "target": { "type": "string", "description": "Blender shape key or animation name." },
+        "target_type": { "enum": ["shape_key", "animation"] },
+        "parameter": { "type": ["string", "null"], "description": "Audio parameter id (input side), or null." },
+        "channel": { "type": ["string", "null"], "description": "bus.json channel id (engine output / sensor / event), or null." },
+        "range": { "$ref": "#/$defs/range" }
+      },
+      "not": {
+        "comment": "A binding maps from exactly one source: it may set parameter OR channel, but not both. (Either may be omitted/null; channel authoring is a later feature.)",
+        "required": ["parameter", "channel"],
+        "properties": {
+          "parameter": { "type": "string" },
+          "channel": { "type": "string" }
+        }
+      }
+    }
+  }
+}

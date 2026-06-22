@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "workspace": "daw_ui",
+  "canvas": {
+    "reference_width": 1280,
+    "reference_height": 720,
+    "background": "daw_bg.png"
+  },
+  "elements": [
+    {
+      "id": "elem_006",
+      "type": "switch",
+      "name": "Sync",
+      "x": 0.05, "y": 0.05, "width": 0.06, "height": 0.06,
+      "layer": 2,
+      "parameter": "sync_on",
+      "transition": { "type": "instant" },
+      "states": [
+        { "name": "off", "asset": "sync_off.png", "value_range": [0.0, 0.5] },
+        { "name": "on", "asset": "sync_on.png", "value_range": [0.5, 1.0] }
+      ]
+    },
+    {
+      "id": "elem_007",
+      "type": "visualizer_region",
+      "name": "Face Mesh",
+      "x": 0.2, "y": 0.2, "width": 0.6, "height": 0.5,
+      "layer": 0,
+      "model": "region_01.glb"
+    },
+    {
+      "id": "elem_008",
+      "type": "indicator_light",
+      "name": "MIDI Activity",
+      "x": 0.9, "y": 0.9, "width": 0.03, "height": 0.03,
+      "layer": 1,
+      "trigger_type": "note",
+      "parameter": null,
+      "threshold": null,
+      "comparison": "above",
+      "note": 60,
+      "states": [
+        { "name": "off", "asset": "midi_off.png" },
+        { "name": "on", "asset": "midi_on.png" }
+      ]
+    }
+  ]
+}

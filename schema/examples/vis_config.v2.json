@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.0.0",
+  "regions": {
+    "elem_007": {
+      "model": "region_01.glb",
+      "bindings": [
+        { "target": "mouth_open", "target_type": "shape_key", "parameter": "filter_cutoff", "channel": null, "range": [0.0, 1.0] },
+        { "target": "pulse",      "target_type": "shape_key", "parameter": null, "channel": "amp", "range": [0.0, 1.0] },
+        { "target": "spin",       "target_type": "animation", "parameter": null, "channel": "band_lo", "range": [0.0, 1.0] }
+      ]
+    }
+  }
+}

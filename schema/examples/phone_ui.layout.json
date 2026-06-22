@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "workspace": "phone_ui",
+  "canvas": {
+    "reference_width": 1080,
+    "reference_height": 2400,
+    "background": "phone_bg.png"
+  },
+  "elements": [
+    {
+      "id": "elem_001",
+      "type": "xy_pad",
+      "name": "Main XY",
+      "x": 0.1, "y": 0.2, "width": 0.4, "height": 0.4,
+      "layer": 0,
+      "background_asset": "xy_bg.png",
+      "thumb_asset": "xy_thumb.png",
+      "x_axis": { "parameter": "filter_cutoff", "range": [0.0, 1.0] },
+      "y_axis": { "parameter": "filter_resonance", "range": [1.0, 0.0] },
+      "boundary": "clamp",
+      "return_to_center": true
+    },
+    {
+      "id": "elem_002",
+      "type": "button",
+      "name": "Power",
+      "x": 0.8, "y": 0.1, "width": 0.1, "height": 0.1,
+      "layer": 1,
+      "trigger_mode": "toggle",
+      "parameter": "power",
+      "transition": { "type": "crossfade", "duration_ms": 80 },
+      "states": [
+        { "name": "idle", "asset": "power_off.png", "value_range": [0.0, 0.5] },
+        { "name": "pressed", "asset": "power_on.png", "value_range": [0.5, 1.0] }
+      ]
+    },
+    {
+      "id": "elem_003",
+      "type": "swipe_zone",
+      "name": "Pitch Swipe",
+      "x": 0.0, "y": 0.7, "width": 1.0, "height": 0.3,
+      "layer": 0,
+      "direction": "horizontal",
+      "asset": null,
+      "sensitivity": 1.0,
+      "parameter": "osc_pitch",
+      "range": [0.0, 1.0],
+      "x_axis": null,
+      "y_axis": null
+    },
+    {
+      "id": "elem_004",
+      "type": "slider",
+      "name": "Volume",
+      "x": 0.9, "y": 0.2, "width": 0.05, "height": 0.6,
+      "layer": 1,
+      "track_asset": "slider_track.png",
+      "handle_asset": "slider_handle.png",
+      "orientation": "vertical",
+      "parameter": "volume",
+      "range": [0.0, 1.0],
+      "return_to_default": false
+    },
+    {
+      "id": "elem_005",
+      "type": "indicator_light",
+      "name": "Clip LED",
+      "x": 0.05, "y": 0.05, "width": 0.04, "height": 0.04,
+      "layer": 3,
+      "trigger_type": "parameter_threshold",
+      "parameter": "output_level",
+      "threshold": 0.9,
+      "comparison": "above",
+      "note": null,
+      "states": [
+        { "name": "off", "asset": "led_off.png" },
+        { "name": "on", "asset": "led_on.png" }
+      ]
+    }
+  ]
+}

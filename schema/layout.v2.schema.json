@@ -1,0 +1,365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://satisfactionplugins.dev/schemas/layout.v2.schema.json",
+  "title": "SatisFactory layout.json (v2, cartridge era)",
+  "description": "Per-workspace runtime layout contract, v2.x. A superset of v1: every v1 layout is a valid v2 layout, plus the cartridge-era element types pad, knob_filmstrip, and meter. Geometry is fractions 0.0-1.0 of the reference canvas; (x,y) is the element's top-left corner, origin top-left, y down. The runtime accepts 1.x (legacy effect) and 2.x (cartridge).",
+  "type": "object",
+  "required": ["schema_version", "workspace", "canvas", "elements"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "workspace": { "enum": ["phone_ui", "daw_ui"] },
+    "canvas": {
+      "type": "object",
+      "required": ["reference_width", "reference_height", "background"],
+      "additionalProperties": false,
+      "properties": {
+        "reference_width": { "type": "integer", "minimum": 1 },
+        "reference_height": { "type": "integer", "minimum": 1 },
+        "background": { "type": ["string", "null"] }
+      }
+    },
+    "elements": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/element" }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "workspace": { "const": "daw_ui" } } },
+      "then": {
+        "properties": {
+          "elements": {
+            "items": {
+              "properties": {
+                "type": { "enum": ["button", "switch", "indicator_light", "visualizer_region", "knob_filmstrip", "meter", "step_sequencer"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "workspace": { "const": "phone_ui" } } },
+      "then": {
+        "properties": {
+          "elements": {
+            "items": {
+              "properties": {
+                "type": { "enum": ["button", "switch", "xy_pad", "swipe_zone", "slider", "indicator_light", "pad", "knob_filmstrip", "meter", "step_sequencer", "bubble_field"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "fraction": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "range": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[min, max]. min > max is legal and inverts the control."
+    },
+    "axis": {
+      "type": "object",
+      "required": ["parameter", "range"],
+      "additionalProperties": false,
+      "properties": {
+        "parameter": { "type": ["string", "null"] },
+        "range": { "$ref": "#/$defs/range" }
+      }
+    },
+    "transition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": { "type": { "const": "instant" } }
+        },
+        {
+          "type": "object",
+          "required": ["type", "duration_ms"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "crossfade" },
+            "duration_ms": { "type": "number", "minimum": 0 }
+          }
+        }
+      ]
+    },
+    "valueState": {
+      "type": "object",
+      "required": ["name", "asset", "value_range"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "asset": { "type": ["string", "null"] },
+        "value_range": { "$ref": "#/$defs/range" }
+      }
+    },
+    "onOffState": {
+      "type": "object",
+      "required": ["name", "asset"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "asset": { "type": ["string", "null"] }
+      }
+    },
+    "element": {
+      "type": "object",
+      "required": ["id", "type", "name", "x", "y", "width", "height", "layer"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "type": {
+          "enum": ["button", "switch", "xy_pad", "swipe_zone", "slider", "indicator_light", "visualizer_region", "pad", "knob_filmstrip", "meter", "step_sequencer", "bubble_field"]
+        },
+        "name": { "type": "string" },
+        "x": { "$ref": "#/$defs/fraction" },
+        "y": { "$ref": "#/$defs/fraction" },
+        "width": { "$ref": "#/$defs/fraction" },
+        "height": { "$ref": "#/$defs/fraction" },
+        "layer": { "type": "integer" },
+        "rotation": { "type": "number" }
+      },
+      "oneOf": [
+        { "$ref": "#/$defs/button" },
+        { "$ref": "#/$defs/switch" },
+        { "$ref": "#/$defs/xy_pad" },
+        { "$ref": "#/$defs/swipe_zone" },
+        { "$ref": "#/$defs/slider" },
+        { "$ref": "#/$defs/indicator_light" },
+        { "$ref": "#/$defs/visualizer_region" },
+        { "$ref": "#/$defs/pad" },
+        { "$ref": "#/$defs/knob_filmstrip" },
+        { "$ref": "#/$defs/meter" },
+        { "$ref": "#/$defs/step_sequencer" },
+        { "$ref": "#/$defs/bubble_field" }
+      ]
+    },
+    "button": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "button" },
+        "trigger_mode": { "enum": ["momentary", "toggle"] },
+        "parameter": { "type": ["string", "null"] },
+        "transition": { "$ref": "#/$defs/transition" },
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/valueState" }
+        }
+      },
+      "required": ["type", "trigger_mode", "parameter", "transition", "states"]
+    },
+    "switch": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "switch" },
+        "parameter": { "type": ["string", "null"] },
+        "transition": { "$ref": "#/$defs/transition" },
+        "states": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/valueState" }
+        }
+      },
+      "required": ["type", "parameter", "transition", "states"]
+    },
+    "xy_pad": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "xy_pad" },
+        "background_asset": { "type": ["string", "null"] },
+        "thumb_asset": { "type": ["string", "null"] },
+        "x_axis": { "$ref": "#/$defs/axis" },
+        "y_axis": { "$ref": "#/$defs/axis" },
+        "boundary": { "enum": ["clamp", "wrap"] },
+        "return_to_center": { "type": "boolean" }
+      },
+      "required": ["type", "background_asset", "thumb_asset", "x_axis", "y_axis", "boundary", "return_to_center"]
+    },
+    "swipe_zone": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "swipe_zone" },
+        "direction": { "enum": ["horizontal", "vertical", "both"] },
+        "asset": { "type": ["string", "null"] },
+        "sensitivity": { "type": "number" },
+        "parameter": { "type": ["string", "null"] },
+        "range": { "oneOf": [ { "$ref": "#/$defs/range" }, { "type": "null" } ] },
+        "x_axis": { "oneOf": [ { "$ref": "#/$defs/axis" }, { "type": "null" } ] },
+        "y_axis": { "oneOf": [ { "$ref": "#/$defs/axis" }, { "type": "null" } ] }
+      },
+      "required": ["type", "direction", "asset", "sensitivity", "parameter", "range", "x_axis", "y_axis"]
+    },
+    "slider": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "slider" },
+        "track_asset": { "type": ["string", "null"] },
+        "handle_asset": { "type": ["string", "null"] },
+        "orientation": { "enum": ["horizontal", "vertical"] },
+        "parameter": { "type": ["string", "null"] },
+        "range": { "$ref": "#/$defs/range" },
+        "return_to_default": { "type": "boolean" },
+        "asset": { "type": ["string", "null"] },
+        "frames": { "type": "integer", "minimum": 1 }
+      },
+      "required": ["type", "track_asset", "handle_asset", "orientation", "parameter", "range", "return_to_default"]
+    },
+    "indicator_light": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "indicator_light" },
+        "trigger_type": { "enum": ["parameter_threshold", "note"] },
+        "parameter": { "type": ["string", "null"] },
+        "threshold": { "type": ["number", "null"] },
+        "comparison": { "enum": ["above", "below"] },
+        "note": {
+          "oneOf": [ { "type": "integer", "minimum": 0, "maximum": 127 }, { "type": "null" } ]
+        },
+        "states": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "anyOf": [
+              { "$ref": "#/$defs/onOffState" },
+              { "$ref": "#/$defs/valueState" }
+            ]
+          }
+        }
+      },
+      "required": ["type", "trigger_type", "parameter", "threshold", "comparison", "note", "states"]
+    },
+    "visualizer_region": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "visualizer_region" },
+        "model": { "type": "string" }
+      },
+      "required": ["type", "model"]
+    },
+    "pad": {
+      "type": "object",
+      "description": "A note-trigger pad: plays a MIDI note (momentary), with idle/pressed value-states like a button. No parameter binding.",
+      "properties": {
+        "type": { "const": "pad" },
+        "note": { "type": "integer", "minimum": 0, "maximum": 127 },
+        "transition": { "$ref": "#/$defs/transition" },
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/valueState" }
+        }
+      },
+      "required": ["type", "note", "transition", "states"]
+    },
+    "knob_filmstrip": {
+      "type": "object",
+      "description": "A rotary knob drawn from a vertical filmstrip (sprite sheet); the frame is selected by the bound parameter's value.",
+      "properties": {
+        "type": { "const": "knob_filmstrip" },
+        "asset": { "type": ["string", "null"] },
+        "frames": { "type": "integer", "minimum": 1 },
+        "parameter": { "type": ["string", "null"] },
+        "range": { "$ref": "#/$defs/range" },
+        "orientation": { "enum": ["horizontal", "vertical"] }
+      },
+      "required": ["type", "asset", "frames", "parameter", "range", "orientation"]
+    },
+    "meter": {
+      "type": "object",
+      "description": "A level meter driven by a live-data bus channel id (bus.json), not a parameter.",
+      "properties": {
+        "type": { "const": "meter" },
+        "channel": { "type": ["string", "null"] },
+        "orientation": { "enum": ["horizontal", "vertical"] },
+        "asset": { "type": ["string", "null"] },
+        "frames": { "type": "integer", "minimum": 1 }
+      },
+      "required": ["type", "channel", "orientation"]
+    },
+    "step_sequencer": {
+      "type": "object",
+      "description": "A step sequencer: a row of bars editing the bound array parameter's length-N pattern (each step 0..1). `steps` is the column count.",
+      "properties": {
+        "type": { "const": "step_sequencer" },
+        "parameter": { "type": ["string", "null"] },
+        "steps": { "type": "integer", "minimum": 1 }
+      },
+      "required": ["type", "parameter", "steps"]
+    },
+    "paletteEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["color", "note", "weight", "asset"],
+      "properties": {
+        "color": { "type": "string", "description": "#RRGGBB hex; phone-local, never seen by the engine. Editor swatch + runtime tint/fallback." },
+        "note": { "type": "integer", "minimum": 0, "maximum": 127 },
+        "weight": { "type": "number", "minimum": 0, "description": "Relative at-spawn draw weight." },
+        "asset": { "type": ["string", "null"], "description": "Optional per-color bubble PNG (in phone_ui/assets/); null = use the element bubble_asset, else a tinted circle." }
+      }
+    },
+    "bubbleEmitter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source", "edge", "x", "y", "spawn_rate", "spawn_timing", "motion",
+        "drift_speed", "wobble", "edge_behavior", "size_min", "size_max",
+        "velocity_curve", "velocity_min", "velocity_max", "lifetime", "palette"
+      ],
+      "properties": {
+        "source": { "enum": ["point", "edge"] },
+        "edge": { "enum": ["bottom", "top", "left", "right"] },
+        "x": { "$ref": "#/$defs/fraction" },
+        "y": { "$ref": "#/$defs/fraction" },
+        "spawn_rate": { "type": "number", "minimum": 0, "description": "Bubbles per second." },
+        "spawn_timing": { "enum": ["fixed", "poisson"] },
+        "motion": { "enum": ["buoyancy", "wander"] },
+        "drift_speed": { "type": "number", "description": "Box fractions per second." },
+        "wobble": { "type": "number", "minimum": 0, "maximum": 1 },
+        "edge_behavior": { "enum": ["wrap", "bounce", "despawn"] },
+        "size_min": { "$ref": "#/$defs/fraction" },
+        "size_max": { "$ref": "#/$defs/fraction" },
+        "velocity_curve": { "enum": ["linear", "eased"] },
+        "velocity_min": { "type": "integer", "minimum": 1, "maximum": 127 },
+        "velocity_max": { "type": "integer", "minimum": 1, "maximum": 127 },
+        "lifetime": { "type": "number", "minimum": 0, "description": "Seconds; a timed-out bubble despawns silently (emits no note)." },
+        "palette": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/paletteEntry" }
+        }
+      }
+    },
+    "bubbleFieldConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_bubbles", "seed", "emitters"],
+      "properties": {
+        "max_bubbles": { "type": "integer", "minimum": 1, "description": "Screen-wide cap on concurrent live bubbles (shared across emitters)." },
+        "seed": { "type": "integer", "minimum": 0, "description": "0 = nondeterministic; non-zero = reproducible field." },
+        "emitters": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/bubbleEmitter" }
+        }
+      }
+    },
+    "bubble_field": {
+      "type": "object",
+      "description": "A phone-only particle/emitter field: bubbles spawn, drift, and pop -> note_on. The runtime simulates it; the editor authors + serializes the config. Binds no parameter (notes come from each emitter's palette).",
+      "properties": {
+        "type": { "const": "bubble_field" },
+        "field": { "$ref": "#/$defs/bubbleFieldConfig" },
+        "bubble_asset": { "type": ["string", "null"] }
+      },
+      "required": ["type", "field", "bubble_asset"]
+    }
+  }
+}

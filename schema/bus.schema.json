@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://satisfactionplugins.dev/schemas/bus.schema.json",
+  "title": "SatisFactory bus.json",
+  "description": "Live-data bus channel definitions (schema v2.0.0). Named channels carrying live values into the UI: engine outputs (ABI v2 sf_meter_base indices), phone sensors (reserved), and UI/physics events. Meters, audio-reactive skins, and vis_config bindings reference a channel id.",
+  "type": "object",
+  "required": ["schema_version", "channels"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "channels": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/channel" }
+    }
+  },
+  "$defs": {
+    "range": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "number" }
+    },
+    "channel": {
+      "type": "object",
+      "required": ["id", "name", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "source": { "enum": ["engine_output", "sensor", "ui_event"] },
+        "index": { "type": "integer", "minimum": 0, "description": "engine_output: the ABI v2 sf_meter_base index." },
+        "sensor": { "type": "string", "description": "sensor: which phone sensor axis (e.g. accel_x, gyro_y, camera_hue). Reserved, phone-only." },
+        "range": { "$ref": "#/$defs/range" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "source": { "const": "engine_output" } } },
+          "then": { "required": ["index"] }
+        },
+        {
+          "if": { "properties": { "source": { "const": "sensor" } } },
+          "then": { "required": ["sensor"] }
+        }
+      ]
+    }
+  }
+}

@@ -1,5 +1,4 @@
 {
   "schema_version": "2.0.0",
-  "_note": "Un-flattened repeater / component definitions. BubblePop authors concrete elements directly, so there are none. At Export Bundle any entries here would be flattened into concrete elements + bindings.",
   "repeaters": []
 }

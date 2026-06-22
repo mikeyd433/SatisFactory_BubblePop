@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://satisfactionplugins.dev/schemas/control_map.schema.json",
+  "title": "SatisFactory control_map.json",
+  "description": "Param->MIDI and pad->note assignments for the D12 USB-MIDI wire (schema v2.0.0). Authored by SatisFactory; read by the phone, the VST3 shell (MIDI->param translator), and the DAW. cc14 is the default for smooth continuous controls; cc7 for coarse; nrpn on overflow.",
+  "type": "object",
+  "required": ["schema_version", "continuous", "pads", "arrays"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "continuous": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/continuous" }
+    },
+    "pads": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/pad" }
+    },
+    "arrays": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/arrayParam" }
+    }
+  },
+  "$defs": {
+    "ccNumber": { "type": "integer", "minimum": 0, "maximum": 127 },
+    "continuous": {
+      "type": "object",
+      "required": ["parameter", "mode"],
+      "additionalProperties": false,
+      "properties": {
+        "parameter": { "type": "string", "description": "Bound parameter id (must exist in parameters.json)." },
+        "mode": { "enum": ["cc14", "cc7", "nrpn"] },
+        "cc": { "$ref": "#/$defs/ccNumber", "description": "cc7 mode: the single CC number." },
+        "cc_msb": { "$ref": "#/$defs/ccNumber", "description": "cc14 mode: MSB CC number." },
+        "cc_lsb": { "$ref": "#/$defs/ccNumber", "description": "cc14 mode: LSB CC number (conventionally cc_msb+32)." },
+        "nrpn": { "type": "integer", "minimum": 0, "maximum": 16383, "description": "nrpn mode: NRPN parameter number." }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "mode": { "const": "cc7" } } },
+          "then": { "required": ["cc"] }
+        },
+        {
+          "if": { "properties": { "mode": { "const": "cc14" } } },
+          "then": { "required": ["cc_msb", "cc_lsb"] }
+        },
+        {
+          "if": { "properties": { "mode": { "const": "nrpn" } } },
+          "then": { "required": ["nrpn"] }
+        }
+      ]
+    },
+    "pad": {
+      "type": "object",
+      "required": ["element", "note", "channel"],
+      "additionalProperties": false,
+      "properties": {
+        "element": { "type": "string", "description": "Layout element id of the note-trigger control." },
+        "note": { "type": "integer", "minimum": 0, "maximum": 127 },
+        "channel": { "type": "integer", "minimum": 1, "maximum": 16 }
+      }
+    },
+    "arrayParam": {
+      "type": "object",
+      "required": ["parameter", "length", "index", "transport"],
+      "additionalProperties": false,
+      "properties": {
+        "parameter": { "type": "string", "description": "Bound array parameter id (type:'array' in parameters.json)." },
+        "length": { "type": "integer", "minimum": 1, "description": "Step count; mirrors the parameter's `length`." },
+        "index": { "type": "integer", "minimum": 0, "description": "Engine array slot (Engine ABI v2 §4.1) and SysEx array selector." },
+        "transport": { "enum": ["sysex"], "description": "Wire transport for the bulk pattern (MIDI SysEx bulk dump)." }
+      }
+    }
+  }
+}

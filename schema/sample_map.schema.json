@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://satisfactionplugins.dev/schemas/sample_map.schema.json",
+  "title": "SatisFactory instrument/sample_map.json",
+  "description": "Generic-sampler instrument content (schema v2.0.0). Authored by SatisFactory; the VST3 host flattens it into the ABI v2 binary sample-map. Zones are a first-class list. Times are in sample-frames; values normalized where noted.",
+  "type": "object",
+  "required": ["schema_version", "declared_pcm_bytes", "zones"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "declared_pcm_bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total DECODED PCM size in bytes; the host sizes the D2-R2 static memory reservation from this."
+    },
+    "zones": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/zone" }
+    }
+  },
+  "$defs": {
+    "midiByte": { "type": "integer", "minimum": 0, "maximum": 127 },
+    "velocity": { "type": "integer", "minimum": 1, "maximum": 127 },
+    "zone": {
+      "type": "object",
+      "required": [
+        "id", "sample", "root_note", "key_low", "key_high",
+        "vel_low", "vel_high", "loop_mode", "loop_start", "loop_end",
+        "start_trim", "gain", "choke_group", "rr_group", "rr_index"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "sample": { "type": "string", "description": "Path to the FLAC, relative to instrument/ (e.g. samples/cough_soft.flac)." },
+        "root_note": { "$ref": "#/$defs/midiByte" },
+        "key_low": { "$ref": "#/$defs/midiByte" },
+        "key_high": { "$ref": "#/$defs/midiByte" },
+        "vel_low": { "$ref": "#/$defs/velocity" },
+        "vel_high": { "$ref": "#/$defs/velocity" },
+        "loop_mode": { "enum": ["one_shot", "sustain", "forward_back"] },
+        "loop_start": { "type": ["integer", "null"], "minimum": 0 },
+        "loop_end": { "type": ["integer", "null"], "minimum": 0 },
+        "start_trim": { "type": "integer", "minimum": 0 },
+        "gain": { "type": "number", "minimum": 0.0 },
+        "choke_group": { "type": "integer", "minimum": 0, "description": "0 = none." },
+        "rr_group": { "type": "integer", "minimum": 0, "description": "0 = none." },
+        "rr_index": { "type": "integer", "minimum": 0 }
+      },
+      "allOf": [
+        {
+          "description": "Loop points are required (non-null) unless one_shot.",
+          "if": { "properties": { "loop_mode": { "enum": ["sustain", "forward_back"] } } },
+          "then": {
+            "properties": {
+              "loop_start": { "type": "integer" },
+              "loop_end": { "type": "integer" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

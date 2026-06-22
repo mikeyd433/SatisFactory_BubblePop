@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://satisfactionplugins.dev/schemas/vis_config.schema.json",
+  "title": "SatisFactory vis_config.json",
+  "description": "Audio-reactive bindings for visualizer regions (v1.0.0). Keyed by the visualizer_region element id from daw_ui/layout.json. Lives at visualizer/vis_config.json alongside the .glb files.",
+  "type": "object",
+  "required": ["schema_version", "regions"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "regions": {
+      "type": "object",
+      "description": "Map of visualizer_region element id -> region config.",
+      "additionalProperties": { "$ref": "#/$defs/region" }
+    }
+  },
+  "$defs": {
+    "range": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[min, max]. min > max inverts the mapping."
+    },
+    "region": {
+      "type": "object",
+      "required": ["model", "bindings"],
+      "additionalProperties": false,
+      "properties": {
+        "model": { "type": "string", "description": ".glb filename under visualizer/, matching the element's model field." },
+        "bindings": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/binding" }
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "required": ["target", "target_type", "parameter", "range"],
+      "additionalProperties": false,
+      "properties": {
+        "target": { "type": "string", "description": "Blender shape key or animation name." },
+        "target_type": { "enum": ["shape_key", "animation"] },
+        "parameter": { "type": ["string", "null"], "description": "Audio parameter id from the parameters block, or null when unassigned." },
+        "range": { "$ref": "#/$defs/range" }
+      }
+    }
+  }
+}

@@ -1,17 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "_note": "Live-data bus: names the engine's meter channels so the visualizer and UI meters can reference them by id. The BubblePop engine exposes ONE meter channel (sf_meter_base, channel 0 = per-block peak |output|).",
   "channels": [
-    {
-      "index": 0,
-      "id": "amp",
-      "label": "Output Peak",
-      "kind": "meter",
-      "source": "engine_meter",
-      "engine_meter_channel": 0,
-      "range": [0.0, 1.0],
-      "unit": "linear_peak",
-      "smoothing_ms": 60
-    }
+    { "id": "amp", "name": "Output Amplitude", "source": "engine_output", "index": 0, "range": [0.0, 1.0] }
   ]
 }

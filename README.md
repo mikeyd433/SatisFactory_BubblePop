@@ -18,6 +18,10 @@ SatisFactory editor + packaging tools); see `BubblePop_Spec.md`.
 - `BubblePop.satisfy/`    -- the editable SatisFactory **editor project** assembled from the
   engine deliverable (drop the folder into the editor). See `docs/SATISFY_PROJECT.md`.
 - `docs/SATISFY_FOR_PLUGIN_AUTHORS.md` -- the `.satisfy` project-file format this package follows.
+- `schema/`               -- vendored SDK v2 JSON schemas + examples, and `validate_bubblepop.py`
+  (dependency-free: `python3 schema/validate_bubblepop.py` verifies the package against them).
+- `docs/sdk/`             -- the SDK contracts the package conforms to (project-file format,
+  param protocol, schema reconciliation).
 
 ## Build + test (headless, no DAW)
 ```
@@ -39,6 +43,9 @@ The editor project is now assembled in **`BubblePop.satisfy/`**: the engine lane
 (`engine.wasm` + `parameters.json`), both UI workspaces (phone XY pad on pop_time/pop_depth +
 bubble field; DAW visualizer region + knobs), the amp-reactive visualizer, control-map,
 bus.json, and 6 factory presets. Drop the folder into the SatisFactory editor.
+
+Every authored file is **validated against the SDK's v2 schemas** (vendored in `schema/`);
+`python3 schema/validate_bubblepop.py` re-verifies the whole package (no npm needed).
 
 A default `SinglePop.wav` ships with the package (every bubble plays it, pitched). Remaining
 (in-editor, not engine work): optionally add `TriplePop`/`BigPop` for per-colour pops, import UI

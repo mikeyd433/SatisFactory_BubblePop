@@ -1,0 +1,15 @@
+{
+  "schema_version": "2.0.0",
+  "continuous": [
+    { "parameter": "filter_cutoff", "mode": "cc14", "cc_msb": 1, "cc_lsb": 33 },
+    { "parameter": "drive", "mode": "cc7", "cc": 12 },
+    { "parameter": "macro_a", "mode": "nrpn", "nrpn": 1 }
+  ],
+  "pads": [
+    { "element": "elem_021", "note": 60, "channel": 1 },
+    { "element": "elem_022", "note": 62, "channel": 1 }
+  ],
+  "arrays": [
+    { "parameter": "gate_seq", "length": 16, "index": 0, "transport": "sysex" }
+  ]
+}

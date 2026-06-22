@@ -5,3 +5,4 @@ engine/engine.wasm
 
 # ...but commit the .satisfy package's source audio (small procedural originals)
 !BubblePop.satisfy/instrument/sources/*.wav
+schema/node_modules/

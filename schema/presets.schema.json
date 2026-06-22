@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://satisfactionplugins.dev/schemas/presets.schema.json",
+  "title": "SatisFactory presets/presets.json",
+  "description": "Factory preset snapshots (schema v2.0.0). The editor authors categories + places the browser element; preset content is CAPTURED from the running synth. User presets live on the phone, not here. Values are normalized 0..1.",
+  "type": "object",
+  "required": ["schema_version", "categories", "presets"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "categories": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "presets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/preset" }
+    }
+  },
+  "$defs": {
+    "normalized": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "preset": {
+      "type": "object",
+      "required": ["id", "name", "category", "values"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string", "description": "Should match one of the top-level categories (not cross-enforced here)." },
+        "values": {
+          "type": "object",
+          "description": "Keyed by parameter id; each a normalized 0..1 value.",
+          "additionalProperties": { "$ref": "#/$defs/normalized" }
+        },
+        "array_values": {
+          "type": "object",
+          "description": "Keyed by array-parameter id; each a list of normalized 0..1 values (e.g. a sequence/pattern).",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/normalized" }
+          }
+        }
+      }
+    }
+  }
+}

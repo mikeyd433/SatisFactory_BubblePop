@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://satisfactionplugins.dev/schemas/physics.schema.json",
+  "title": "SatisFactory physics.json (RESERVED)",
+  "description": "Reserved, versioned placeholder for the physics layer (schema v2.0.0). The slot exists from day one so cartridges stamp it; objects/solvers fill in when the physics layer is built (master-spec Phase 4, rigid-body solver first). Emitter outputs will route through bus.json ui_event channels into the engine's ABI v2 note input.",
+  "type": "object",
+  "required": ["schema_version", "objects", "solvers", "reserved"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "objects": {
+      "type": "array",
+      "description": "Reserved; object shape undefined until the physics layer lands.",
+      "items": { "type": "object" }
+    },
+    "solvers": {
+      "type": "array",
+      "description": "Reserved; solver-family configs (spring / rigid-body / particle / sensor) defined later.",
+      "items": { "type": "object" }
+    },
+    "reserved": { "const": true }
+  }
+}
