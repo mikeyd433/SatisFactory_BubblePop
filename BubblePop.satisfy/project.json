@@ -1,0 +1,49 @@
+{
+  "project_schema_version": "2.0.0",
+  "identity": {
+    "name": "BubblePop",
+    "slug": "bubblepop",
+    "version": "0.1.0",
+    "author": "mikeyd433",
+    "category": "instrument",
+    "subtitle": "Touch-native bubble synth",
+    "description": "Bubbles drift across the screen and play a short, pitched, one-shot \"pop\" voice when tapped — colour selects the note, bubble size sets the velocity. Hybrid synth core (sine → inharmonic bell) with an optional pitched sample layer, in-engine reverb, and a peak-amplitude meter.",
+    "tags": ["synth", "touch", "percussive", "bubble", "one-shot"]
+  },
+  "engine": {
+    "abi_version": 2,
+    "output": { "channel_count": 1 },
+    "meter": { "channel_count": 1 },
+    "provenance": {
+      "source": "BubblePop engine (engine/engine.c, SatisFactory Engine ABI v2)",
+      "imported_at": "2026-06-22",
+      "imported_as_pair": true,
+      "build": {
+        "toolchain": "clang --target=wasm32 -nostdlib -O2 -Wl,--no-entry -Wl,--export-memory",
+        "notes": "Freestanding MVP wasm (libc mem* intrinsics supplied locally; no bulk-memory feature dependency). Reproduce from the engine source repo via engine/build_engine.ps1."
+      },
+      "wasm": {
+        "path": "engine/engine.wasm",
+        "bytes": 7984,
+        "sha256": "080ddb133ffb41d38e1299f49576d4ebc4ddf5044cba36b2bd3dc8ff15742c3c"
+      },
+      "parameters": {
+        "path": "engine/parameters.json",
+        "param_count": 12,
+        "sha256": "0f1452fb45d5b919a3916782c61ca4ca1ac44b7de93f2008a43df31ec0a8ae77"
+      }
+    }
+  },
+  "editor_state": {
+    "active_workspace": "phone_ui",
+    "last_saved": "2026-06-22",
+    "workspaces": {
+      "phone_ui": { "visible": true, "zoom": 1.0, "scroll": [0.0, 0.0] },
+      "daw_ui":   { "visible": true, "zoom": 1.0, "scroll": [0.0, 0.0] }
+    },
+    "drift_guard": {
+      "parameters_sha256_at_import": "0f1452fb45d5b919a3916782c61ca4ca1ac44b7de93f2008a43df31ec0a8ae77",
+      "note": "If engine/parameters.json no longer hashes to this value the engine was re-imported; re-check control_map.json and the UI param bindings for drift."
+    }
+  }
+}

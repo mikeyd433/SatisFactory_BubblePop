@@ -1,0 +1,30 @@
+{
+  "schema_version": "2.0.0",
+  "model": "bubble.glb",
+  "scene": {
+    "camera": { "position": [0.0, 0.0, 3.2], "target": [0.0, 0.0, 0.0], "fov_deg": 45 },
+    "background": [0.02, 0.03, 0.06, 1.0],
+    "environment": "studio_soft"
+  },
+  "bindings": [
+    {
+      "id": "amp_scale",
+      "source": { "bus": "amp", "smoothing_ms": 80 },
+      "target": { "node": "Bubble", "property": "scale" },
+      "map": { "in": [0.0, 1.0], "out": [0.9, 1.6], "curve": "sqrt" }
+    },
+    {
+      "id": "amp_emissive",
+      "source": { "bus": "amp", "smoothing_ms": 40 },
+      "target": { "node": "Bubble", "material": "BubbleSkin", "property": "emissiveStrength" },
+      "map": { "in": [0.0, 1.0], "out": [0.0, 2.5], "curve": "linear" }
+    },
+    {
+      "id": "idle_spin",
+      "source": { "clock": "time" },
+      "target": { "node": "Bubble", "property": "rotation.y" },
+      "map": { "rate_deg_per_s": 18 }
+    }
+  ],
+  "_note": "Audio-reactive bindings read the live-data bus channel 'amp' (engine meter channel 0, per-block output peak; see ../bus.json). Swap bubble.glb for your own model — keep the node name 'Bubble' and material 'BubbleSkin', or update the targets above to match your model's names."
+}

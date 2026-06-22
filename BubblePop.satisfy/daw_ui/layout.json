@@ -1,0 +1,57 @@
+{
+  "schema_version": "2.0.0",
+  "workspace": "daw_ui",
+  "_note": "Desktop/VST UI. Rects are normalized [0..1], origin top-left. Element types are gated to the DAW palette (no bubble_field, no xy_pad). Per spec the DAW UI is a passive visualizer region plus knobs — the bubble field is a phone-only interaction. pop_depth/pop_time become knobs here.",
+  "canvas": { "orientation": "landscape", "aspect": "64:26", "design_size": [1280, 520], "units": "normalized" },
+  "theme": { "background": "#0B0E14", "accent": "#1E88E5", "text": "#E6EAF2" },
+  "elements": [
+    {
+      "id": "daw.visualizer",
+      "type": "visualizer_region",
+      "rect": { "x": 0.0, "y": 0.0, "w": 0.46, "h": 1.0 },
+      "z": 0,
+      "label": "Bubble",
+      "visualizer": "../visualizer/vis_config.json",
+      "source": { "bus": "amp" }
+    },
+    {
+      "id": "daw.amp_light",
+      "type": "indicator_light",
+      "rect": { "x": 0.42, "y": 0.05, "w": 0.03, "h": 0.07 },
+      "z": 1,
+      "label": "",
+      "source": { "bus": "amp", "threshold": 0.04 },
+      "color": "#1E88E5"
+    },
+    {
+      "id": "daw.amp_meter",
+      "type": "meter",
+      "rect": { "x": 0.48, "y": 0.10, "w": 0.04, "h": 0.80 },
+      "z": 1,
+      "label": "Out",
+      "orientation": "vertical",
+      "source": { "bus": "amp" }
+    },
+    { "id": "daw.decay",       "type": "knob_filmstrip", "rect": { "x": 0.55, "y": 0.08, "w": 0.10, "h": 0.26 }, "z": 1, "label": "Decay",     "binding": { "param": "decay",       "assigned_by": "auto" } },
+    { "id": "daw.brightness",  "type": "knob_filmstrip", "rect": { "x": 0.66, "y": 0.08, "w": 0.10, "h": 0.26 }, "z": 1, "label": "Bright",    "binding": { "param": "brightness",  "assigned_by": "auto" } },
+    { "id": "daw.character",   "type": "knob_filmstrip", "rect": { "x": 0.77, "y": 0.08, "w": 0.10, "h": 0.26 }, "z": 1, "label": "Char",      "binding": { "param": "character",   "assigned_by": "auto" } },
+    { "id": "daw.pop_depth",   "type": "knob_filmstrip", "rect": { "x": 0.88, "y": 0.08, "w": 0.10, "h": 0.26 }, "z": 1, "label": "Pop Depth", "binding": { "param": "pop_depth",   "assigned_by": "auto" } },
+    { "id": "daw.pop_time",    "type": "knob_filmstrip", "rect": { "x": 0.55, "y": 0.40, "w": 0.10, "h": 0.26 }, "z": 1, "label": "Pop Time",  "binding": { "param": "pop_time",    "assigned_by": "auto" } },
+    { "id": "daw.attack",      "type": "knob_filmstrip", "rect": { "x": 0.66, "y": 0.40, "w": 0.10, "h": 0.26 }, "z": 1, "label": "Attack",    "binding": { "param": "attack",      "assigned_by": "auto" } },
+    { "id": "daw.sample_mix",  "type": "knob_filmstrip", "rect": { "x": 0.77, "y": 0.40, "w": 0.10, "h": 0.26 }, "z": 1, "label": "Sample",    "binding": { "param": "sample_mix",  "assigned_by": "auto" } },
+    { "id": "daw.vel_sense",   "type": "knob_filmstrip", "rect": { "x": 0.88, "y": 0.40, "w": 0.10, "h": 0.26 }, "z": 1, "label": "Vel",       "binding": { "param": "vel_sense",   "assigned_by": "auto" } },
+    { "id": "daw.reverb_mix",  "type": "knob_filmstrip", "rect": { "x": 0.55, "y": 0.72, "w": 0.10, "h": 0.26 }, "z": 1, "label": "Verb Mix",  "binding": { "param": "reverb_mix",  "assigned_by": "auto" } },
+    { "id": "daw.reverb_size", "type": "knob_filmstrip", "rect": { "x": 0.66, "y": 0.72, "w": 0.10, "h": 0.26 }, "z": 1, "label": "Verb Size", "binding": { "param": "reverb_size", "assigned_by": "auto" } },
+    { "id": "daw.level",       "type": "knob_filmstrip", "rect": { "x": 0.77, "y": 0.72, "w": 0.10, "h": 0.26 }, "z": 1, "label": "Level",     "binding": { "param": "level",       "assigned_by": "auto" } },
+    {
+      "id": "daw.natural_pitch",
+      "type": "switch",
+      "rect": { "x": 0.88, "y": 0.72, "w": 0.10, "h": 0.26 },
+      "z": 1,
+      "label": "Natural",
+      "mode": "toggle",
+      "binding": { "param": "natural_pitch", "assigned_by": "auto" },
+      "states": { "off": "pitched", "on": "recorded" }
+    }
+  ]
+}

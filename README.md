@@ -13,8 +13,11 @@ SatisFactory editor + packaging tools); see `BubblePop_Spec.md`.
 - `engine/engine.c`       -- the DSP (freestanding C, compiled to wasm32, ABI v2)
 - `engine/build_engine.ps1` -- compile engine.c -> engine.wasm (needs LLVM/clang)
 - `engine/check.ps1`      -- build + run the headless harness
-- `parameters.json`       -- the 11-parameter contract (normalized 0..1, order is load-bearing)
+- `parameters.json`       -- the 12-parameter contract (normalized 0..1, order is load-bearing)
 - `BubblePop_Spec.md`     -- the frozen spec
+- `BubblePop.satisfy/`    -- the editable SatisFactory **editor project** assembled from the
+  engine deliverable (drop the folder into the editor). See `docs/SATISFY_PROJECT.md`.
+- `docs/SATISFY_FOR_PLUGIN_AUTHORS.md` -- the `.satisfy` project-file format this package follows.
 
 ## Build + test (headless, no DAW)
 ```
@@ -32,6 +35,11 @@ reverb_mix, reverb_size, level) -- synth core, FM character morph, brightness lo
 downward pop-blip, vel_sense dynamics, optional pitched sample layer, in-engine reverb,
 and a peak-amplitude meter on output channel 0. 37/37 headless checks pass.
 
-Next (not engine work): bring `engine.wasm` + `parameters.json` into the SatisFactory editor
-to lay out the phone UI (XY pad on pop_depth/pop_time), bind the visualizer to the meter,
-author control-map / bus.json / presets, then package + sign + confirm audible in a DAW.
+The editor project is now assembled in **`BubblePop.satisfy/`**: the engine lane
+(`engine.wasm` + `parameters.json`), both UI workspaces (phone XY pad on pop_time/pop_depth +
+bubble field; DAW visualizer region + knobs), the amp-reactive visualizer, control-map,
+bus.json, and 6 factory presets. Drop the folder into the SatisFactory editor.
+
+Remaining (in-editor, not engine work): drop real pop audio into
+`BubblePop.satisfy/instrument/sources/`, import UI skin art + the final visualizer model, then
+Export Bundle (flatten + transcode + sign) and confirm audible in a DAW.

@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.0.0",
+  "_note": "PROJECT FORM, 'all bubbles the same sound' variant: one zone covers every key, so every pop plays SinglePop (still pitched per note unless natural_pitch=1). To use it, point the project's instrument map at this file (or copy it over sample_map.json). At Export Bundle, sources/*.wav → samples/*.flac.",
+  "zones": [
+    { "id": "zone_all", "sample": "sources/SinglePop.wav", "root_note": 60, "key_low": 0, "key_high": 127,
+      "vel_low": 1, "vel_high": 127, "loop_mode": "one_shot", "loop_start": null, "loop_end": null,
+      "start_trim": 0, "gain": 1.0, "choke_group": 0, "rr_group": 0, "rr_index": 0 }
+  ]
+}

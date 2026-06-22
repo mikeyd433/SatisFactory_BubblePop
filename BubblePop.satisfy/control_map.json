@@ -1,0 +1,26 @@
+{
+  "schema_version": "2.0.0",
+  "_note": "PROJECT FORM. Derived from the workspace elements when you save. 'assigned_by' is project-only (auto = a re-derivable default, user = hand-set and protected from re-derivation) and is STRIPPED at Export Bundle. param→CC for the 12 engine parameters; the notes table is the UI-local bubble_field colour→note palette (the field emits note_on directly — the engine never sees colour).",
+  "params": [
+    { "param": "decay",        "index": 0,  "midi": { "type": "cc", "channel": 1, "number": 20 }, "bound_in": ["phone.decay",       "daw.decay"],        "assigned_by": "auto" },
+    { "param": "brightness",   "index": 1,  "midi": { "type": "cc", "channel": 1, "number": 21 }, "bound_in": ["phone.brightness",  "daw.brightness"],   "assigned_by": "auto" },
+    { "param": "character",    "index": 2,  "midi": { "type": "cc", "channel": 1, "number": 22 }, "bound_in": ["phone.character",   "daw.character"],    "assigned_by": "auto" },
+    { "param": "pop_depth",    "index": 3,  "midi": { "type": "cc", "channel": 1, "number": 23 }, "bound_in": ["phone.xy_pad",      "daw.pop_depth"],    "assigned_by": "auto" },
+    { "param": "pop_time",     "index": 4,  "midi": { "type": "cc", "channel": 1, "number": 24 }, "bound_in": ["phone.xy_pad",      "daw.pop_time"],     "assigned_by": "auto" },
+    { "param": "attack",       "index": 5,  "midi": { "type": "cc", "channel": 1, "number": 25 }, "bound_in": ["phone.attack",      "daw.attack"],       "assigned_by": "auto" },
+    { "param": "sample_mix",   "index": 6,  "midi": { "type": "cc", "channel": 1, "number": 26 }, "bound_in": ["phone.sample_mix",  "daw.sample_mix"],   "assigned_by": "auto" },
+    { "param": "vel_sense",    "index": 7,  "midi": { "type": "cc", "channel": 1, "number": 27 }, "bound_in": ["phone.vel_sense",   "daw.vel_sense"],    "assigned_by": "auto" },
+    { "param": "reverb_mix",   "index": 8,  "midi": { "type": "cc", "channel": 1, "number": 28 }, "bound_in": ["phone.reverb_mix",  "daw.reverb_mix"],   "assigned_by": "auto" },
+    { "param": "reverb_size",  "index": 9,  "midi": { "type": "cc", "channel": 1, "number": 29 }, "bound_in": ["phone.reverb_size", "daw.reverb_size"],  "assigned_by": "auto" },
+    { "param": "level",        "index": 10, "midi": { "type": "cc", "channel": 1, "number": 30 }, "bound_in": ["phone.level",       "daw.level"],        "assigned_by": "auto" },
+    { "param": "natural_pitch","index": 11, "midi": { "type": "cc", "channel": 1, "number": 31, "mode": "toggle" }, "bound_in": ["phone.natural_pitch", "daw.natural_pitch"], "assigned_by": "auto" }
+  ],
+  "notes": [
+    { "source": "phone.bubble_field", "color": "#E53935", "note": 57, "label": "A3", "assigned_by": "auto" },
+    { "source": "phone.bubble_field", "color": "#FB8C00", "note": 60, "label": "C4", "assigned_by": "auto" },
+    { "source": "phone.bubble_field", "color": "#FDD835", "note": 62, "label": "D4", "assigned_by": "auto" },
+    { "source": "phone.bubble_field", "color": "#43A047", "note": 64, "label": "E4", "assigned_by": "auto" },
+    { "source": "phone.bubble_field", "color": "#1E88E5", "note": 67, "label": "G4", "assigned_by": "auto" },
+    { "source": "phone.bubble_field", "color": "#8E24AA", "note": 69, "label": "A4", "assigned_by": "auto" }
+  ]
+}
