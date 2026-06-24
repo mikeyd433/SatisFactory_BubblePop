@@ -37,12 +37,13 @@ reverb_mix, reverb_size, level) -- synth core, FM character morph, brightness lo
 downward pop-blip, vel_sense dynamics, optional pitched sample layer, in-engine reverb,
 and a peak-amplitude meter on output channel 0. 37/37 headless checks pass.
 
-**Now editable in the SDK.** `engine.wasm` + `parameters.json` have been brought into the
-SatisFactory editor as the authoring project **`SatisFactory_SDK/examples/BubblePop.satisfy`**
-(a first-draft phone UI — full-width bubble field + the pop_depth/pop_time XY pad + sliders).
-The synth core's first sound is auditioned via the SDK's offline renderer
-(`tools/render_bundle.mjs`, peak > 0 across notes, `vel_sense` scaling confirmed).
+**The authoring project lives here: [`BubblePop.satisfy/`](BubblePop.satisfy/).** Open that
+folder in the SatisFactory editor. It carries the full instrument: the engine + 12-param
+contract, the phone UI (bubble field + XY pad + meter + filmstrip knobs + palette), a passive
+DAW visualizer bound to a `bubble.glb` model, factory presets, and the **custom pop samples**
+(`instrument/sources/{Big,Triple,Single}Pop.wav`, mono 48 kHz). The active `sample_map.json`
+is per-colour: every palette colour pops a real sample (low→BigPop, mid→TriplePop,
+high→SinglePop); `sample_map.allkey.json` is the one-sound-everywhere alternative. Auditioned
+via the SDK's offline renderer (`tools/render_bundle.mjs` loads it as "sampler, 6 zones").
 
-Next (in the editor, not engine work): tune the bubble palette + emitter, bind the visualizer
-region to the meter channel, author control-map / bus.json / presets, then package + sign +
-confirm audible in a DAW.
+Next (in the editor): refine the palette/emitter and presets, then Export Signed Cartridge.

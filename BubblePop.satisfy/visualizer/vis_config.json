@@ -1,0 +1,11 @@
+{
+  "schema_version": "2.0.0",
+  "regions": {
+    "daw_visualizer": {
+      "model": "bubble.glb",
+      "bindings": [
+        { "target": "pulse", "target_type": "shape_key", "parameter": null, "channel": "amp", "range": [0.0, 1.0] }
+      ]
+    }
+  }
+}

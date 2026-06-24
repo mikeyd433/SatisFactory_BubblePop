@@ -1,0 +1,42 @@
+{
+  "schema_version": "2.0.0",
+  "categories": ["Default", "Bloop", "Bell", "Ambient", "Percussive", "Sample"],
+  "presets": [
+    {
+      "id": "default_pop",
+      "name": "Default Pop",
+      "category": "Default",
+      "values": { "decay": 0.40, "brightness": 0.55, "character": 0.30, "pop_depth": 0.35, "pop_time": 0.30, "attack": 0.05, "sample_mix": 0.00, "vel_sense": 0.50, "reverb_mix": 0.22, "reverb_size": 0.50, "level": 0.80, "natural_pitch": 0.00 }
+    },
+    {
+      "id": "deep_bloop",
+      "name": "Deep Bloop",
+      "category": "Bloop",
+      "values": { "decay": 0.62, "brightness": 0.45, "character": 0.15, "pop_depth": 0.85, "pop_time": 0.70, "attack": 0.04, "sample_mix": 0.00, "vel_sense": 0.55, "reverb_mix": 0.30, "reverb_size": 0.65, "level": 0.80, "natural_pitch": 0.00 }
+    },
+    {
+      "id": "glass_bell",
+      "name": "Glass Bell",
+      "category": "Bell",
+      "values": { "decay": 0.50, "brightness": 0.85, "character": 0.80, "pop_depth": 0.15, "pop_time": 0.12, "attack": 0.02, "sample_mix": 0.00, "vel_sense": 0.60, "reverb_mix": 0.28, "reverb_size": 0.55, "level": 0.78, "natural_pitch": 0.00 }
+    },
+    {
+      "id": "wet_cathedral",
+      "name": "Wet Cathedral",
+      "category": "Ambient",
+      "values": { "decay": 0.55, "brightness": 0.50, "character": 0.35, "pop_depth": 0.30, "pop_time": 0.35, "attack": 0.06, "sample_mix": 0.00, "vel_sense": 0.50, "reverb_mix": 0.55, "reverb_size": 0.90, "level": 0.72, "natural_pitch": 0.00 }
+    },
+    {
+      "id": "tight_tick",
+      "name": "Tight Tick",
+      "category": "Percussive",
+      "values": { "decay": 0.18, "brightness": 0.70, "character": 0.20, "pop_depth": 0.45, "pop_time": 0.08, "attack": 0.00, "sample_mix": 0.00, "vel_sense": 0.65, "reverb_mix": 0.08, "reverb_size": 0.30, "level": 0.85, "natural_pitch": 0.00 }
+    },
+    {
+      "id": "sample_pops_natural",
+      "name": "Sample Pops (Natural)",
+      "category": "Sample",
+      "values": { "decay": 0.40, "brightness": 0.55, "character": 0.30, "pop_depth": 0.20, "pop_time": 0.20, "attack": 0.02, "sample_mix": 0.85, "vel_sense": 0.50, "reverb_mix": 0.18, "reverb_size": 0.45, "level": 0.80, "natural_pitch": 1.00 }
+    }
+  ]
+}

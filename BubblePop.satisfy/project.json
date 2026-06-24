@@ -1,0 +1,19 @@
+{
+  "project_schema_version": "2.0.0",
+  "identity": {
+    "bundle_id": "com.satisfaction.bubblepop",
+    "bundle_version": "0.1.0"
+  },
+  "engine_provenance": {
+    "source": "BubblePop engine (engine.c, SatisFactory Engine ABI v2)",
+    "abi_version": 2,
+    "parameters_sha256": "ef5fd7db07f9f94151ff8cd2981a124dc6034a88ec8d9260dbd57db28529490f",
+    "imported_at": "2026-06-22T00:00:00Z"
+  },
+  "editor_state": {
+    "active_workspace": "phone",
+    "viewport_preview": "phone_portrait",
+    "theme": "dark",
+    "last_selection": null
+  }
+}

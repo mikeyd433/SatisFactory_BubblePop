@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.0.0",
+  "workspace": "phone_ui",
+  "canvas": { "reference_width": 1080, "reference_height": 2400, "background": null },
+  "elements": [
+    {
+      "id": "phone_bubble_field", "type": "bubble_field", "name": "Bubbles",
+      "x": 0.0, "y": 0.0, "width": 1.0, "height": 0.5, "layer": 0,
+      "bubble_asset": null,
+      "field": {
+        "max_bubbles": 48,
+        "seed": 0,
+        "emitters": [
+          {
+            "source": "edge", "edge": "bottom", "x": 0.5, "y": 1.0,
+            "spawn_rate": 1.4, "spawn_timing": "poisson", "motion": "buoyancy",
+            "drift_speed": 0.16, "wobble": 0.12, "edge_behavior": "despawn",
+            "size_min": 0.04, "size_max": 0.12,
+            "velocity_curve": "linear", "velocity_min": 35, "velocity_max": 120,
+            "lifetime": 6.0,
+            "palette": [
+              { "color": "#E53935", "note": 57, "weight": 1.0, "asset": null },
+              { "color": "#FB8C00", "note": 60, "weight": 1.0, "asset": null },
+              { "color": "#FDD835", "note": 62, "weight": 1.0, "asset": null },
+              { "color": "#43A047", "note": 64, "weight": 1.0, "asset": null },
+              { "color": "#1E88E5", "note": 67, "weight": 1.0, "asset": null },
+              { "color": "#8E24AA", "note": 69, "weight": 1.0, "asset": null }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "phone_xy_pad", "type": "xy_pad", "name": "Pop",
+      "x": 0.06, "y": 0.54, "width": 0.42, "height": 0.20, "layer": 1,
+      "background_asset": null, "thumb_asset": null,
+      "x_axis": { "parameter": "pop_time", "range": [0.0, 1.0] },
+      "y_axis": { "parameter": "pop_depth", "range": [1.0, 0.0] },
+      "boundary": "clamp", "return_to_center": false
+    },
+    {
+      "id": "phone_meter_amp", "type": "meter", "name": "Out",
+      "x": 0.86, "y": 0.54, "width": 0.09, "height": 0.20, "layer": 1,
+      "channel": "amp", "orientation": "vertical"
+    },
+    {
+      "id": "phone_switch_natural", "type": "switch", "name": "Natural Pitch",
+      "x": 0.55, "y": 0.55, "width": 0.28, "height": 0.06, "layer": 1,
+      "parameter": "natural_pitch", "transition": { "type": "instant" },
+      "states": [
+        { "name": "pitched", "asset": null, "value_range": [0.0, 0.5] },
+        { "name": "natural", "asset": null, "value_range": [0.5, 1.0] }
+      ]
+    },
+    { "id": "phone_knob_decay",       "type": "knob_filmstrip", "name": "Decay",     "x": 0.04, "y": 0.62, "width": 0.20, "height": 0.13, "layer": 1, "asset": null, "frames": 64, "parameter": "decay",       "range": [0.0, 1.0], "orientation": "vertical" },
+    { "id": "phone_knob_brightness",  "type": "knob_filmstrip", "name": "Bright",    "x": 0.28, "y": 0.62, "width": 0.20, "height": 0.13, "layer": 1, "asset": null, "frames": 64, "parameter": "brightness",  "range": [0.0, 1.0], "orientation": "vertical" },
+    { "id": "phone_knob_character",   "type": "knob_filmstrip", "name": "Char",      "x": 0.52, "y": 0.62, "width": 0.20, "height": 0.13, "layer": 1, "asset": null, "frames": 64, "parameter": "character",   "range": [0.0, 1.0], "orientation": "vertical" },
+    { "id": "phone_knob_attack",      "type": "knob_filmstrip", "name": "Attack",    "x": 0.76, "y": 0.62, "width": 0.20, "height": 0.13, "layer": 1, "asset": null, "frames": 64, "parameter": "attack",      "range": [0.0, 1.0], "orientation": "vertical" },
+    { "id": "phone_knob_sample_mix",  "type": "knob_filmstrip", "name": "Sample",    "x": 0.04, "y": 0.77, "width": 0.20, "height": 0.13, "layer": 1, "asset": null, "frames": 64, "parameter": "sample_mix",  "range": [0.0, 1.0], "orientation": "vertical" },
+    { "id": "phone_knob_vel_sense",   "type": "knob_filmstrip", "name": "Vel",       "x": 0.28, "y": 0.77, "width": 0.20, "height": 0.13, "layer": 1, "asset": null, "frames": 64, "parameter": "vel_sense",   "range": [0.0, 1.0], "orientation": "vertical" },
+    { "id": "phone_knob_reverb_mix",  "type": "knob_filmstrip", "name": "Verb Mix",  "x": 0.52, "y": 0.77, "width": 0.20, "height": 0.13, "layer": 1, "asset": null, "frames": 64, "parameter": "reverb_mix",  "range": [0.0, 1.0], "orientation": "vertical" },
+    { "id": "phone_knob_reverb_size", "type": "knob_filmstrip", "name": "Verb Size", "x": 0.76, "y": 0.77, "width": 0.20, "height": 0.13, "layer": 1, "asset": null, "frames": 64, "parameter": "reverb_size", "range": [0.0, 1.0], "orientation": "vertical" },
+    {
+      "id": "phone_slider_level", "type": "slider", "name": "Level",
+      "x": 0.06, "y": 0.93, "width": 0.88, "height": 0.05, "layer": 1,
+      "track_asset": null, "handle_asset": null, "orientation": "horizontal",
+      "parameter": "level", "range": [0.0, 1.0], "return_to_default": false
+    }
+  ]
+}

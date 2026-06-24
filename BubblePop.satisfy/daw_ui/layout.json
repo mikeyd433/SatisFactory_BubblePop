@@ -1,0 +1,37 @@
+{
+  "schema_version": "2.0.0",
+  "workspace": "daw_ui",
+  "canvas": { "reference_width": 1280, "reference_height": 720, "background": null },
+  "elements": [
+    {
+      "id": "daw_visualizer", "type": "visualizer_region", "name": "Bubble",
+      "x": 0.0, "y": 0.0, "width": 0.46, "height": 1.0, "layer": 0,
+      "model": "bubble.glb"
+    },
+    {
+      "id": "daw_meter_amp", "type": "meter", "name": "Out",
+      "x": 0.48, "y": 0.10, "width": 0.04, "height": 0.80, "layer": 1,
+      "channel": "amp", "orientation": "vertical"
+    },
+    { "id": "daw_knob_decay",       "type": "knob_filmstrip", "name": "Decay",     "x": 0.55, "y": 0.08, "width": 0.10, "height": 0.26, "layer": 1, "asset": null, "frames": 64, "parameter": "decay",       "range": [0.0, 1.0], "orientation": "vertical" },
+    { "id": "daw_knob_brightness",  "type": "knob_filmstrip", "name": "Bright",    "x": 0.66, "y": 0.08, "width": 0.10, "height": 0.26, "layer": 1, "asset": null, "frames": 64, "parameter": "brightness",  "range": [0.0, 1.0], "orientation": "vertical" },
+    { "id": "daw_knob_character",   "type": "knob_filmstrip", "name": "Char",      "x": 0.77, "y": 0.08, "width": 0.10, "height": 0.26, "layer": 1, "asset": null, "frames": 64, "parameter": "character",   "range": [0.0, 1.0], "orientation": "vertical" },
+    { "id": "daw_knob_pop_depth",   "type": "knob_filmstrip", "name": "Pop Depth", "x": 0.88, "y": 0.08, "width": 0.10, "height": 0.26, "layer": 1, "asset": null, "frames": 64, "parameter": "pop_depth",   "range": [0.0, 1.0], "orientation": "vertical" },
+    { "id": "daw_knob_pop_time",    "type": "knob_filmstrip", "name": "Pop Time",  "x": 0.55, "y": 0.40, "width": 0.10, "height": 0.26, "layer": 1, "asset": null, "frames": 64, "parameter": "pop_time",    "range": [0.0, 1.0], "orientation": "vertical" },
+    { "id": "daw_knob_attack",      "type": "knob_filmstrip", "name": "Attack",    "x": 0.66, "y": 0.40, "width": 0.10, "height": 0.26, "layer": 1, "asset": null, "frames": 64, "parameter": "attack",      "range": [0.0, 1.0], "orientation": "vertical" },
+    { "id": "daw_knob_sample_mix",  "type": "knob_filmstrip", "name": "Sample",    "x": 0.77, "y": 0.40, "width": 0.10, "height": 0.26, "layer": 1, "asset": null, "frames": 64, "parameter": "sample_mix",  "range": [0.0, 1.0], "orientation": "vertical" },
+    { "id": "daw_knob_vel_sense",   "type": "knob_filmstrip", "name": "Vel",       "x": 0.88, "y": 0.40, "width": 0.10, "height": 0.26, "layer": 1, "asset": null, "frames": 64, "parameter": "vel_sense",   "range": [0.0, 1.0], "orientation": "vertical" },
+    { "id": "daw_knob_reverb_mix",  "type": "knob_filmstrip", "name": "Verb Mix",  "x": 0.55, "y": 0.72, "width": 0.10, "height": 0.26, "layer": 1, "asset": null, "frames": 64, "parameter": "reverb_mix",  "range": [0.0, 1.0], "orientation": "vertical" },
+    { "id": "daw_knob_reverb_size", "type": "knob_filmstrip", "name": "Verb Size", "x": 0.66, "y": 0.72, "width": 0.10, "height": 0.26, "layer": 1, "asset": null, "frames": 64, "parameter": "reverb_size", "range": [0.0, 1.0], "orientation": "vertical" },
+    { "id": "daw_knob_level",       "type": "knob_filmstrip", "name": "Level",     "x": 0.77, "y": 0.72, "width": 0.10, "height": 0.26, "layer": 1, "asset": null, "frames": 64, "parameter": "level",       "range": [0.0, 1.0], "orientation": "vertical" },
+    {
+      "id": "daw_switch_natural", "type": "switch", "name": "Natural",
+      "x": 0.88, "y": 0.72, "width": 0.10, "height": 0.26, "layer": 1,
+      "parameter": "natural_pitch", "transition": { "type": "instant" },
+      "states": [
+        { "name": "pitched", "asset": null, "value_range": [0.0, 0.5] },
+        { "name": "natural", "asset": null, "value_range": [0.5, 1.0] }
+      ]
+    }
+  ]
+}

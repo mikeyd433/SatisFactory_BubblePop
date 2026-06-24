@@ -1,5 +1,15 @@
 # BubblePop - changes beyond the frozen spec
 
+- **2026-06-24 - canonical `BubblePop.satisfy` lands in this repo with the real pops.**
+  Adopted the fully-authored editor project (phone UI, filmstrip knobs, palette, presets,
+  `bubble.glb` visualizer) and brought in the real custom recordings (BigPop/TriplePop/
+  SinglePop, mono 48 kHz under `instrument/sources/`, shipped via a `.gitignore` exception).
+  Active `sample_map.json` is per-colour over all six palette notes (3 distinct samples);
+  added `sample_map.allkey.json` (one-sound) alternative. Fixed the project's
+  `engine/parameters.json` to the editor's bare-array form (was wrapped, wouldn't load);
+  dropped the stale-format `control_map.json` (auto-derived at export). Verified audible via
+  the SDK offline renderer ("sampler, 6 zones") and all sections schema-valid.
+
 - **2026-06-24 - brought into the SDK as `examples/BubblePop.satisfy`** (authoring project:
   built `engine.wasm` + bare-array `parameters.json` + a first-draft phone UI). Synth-core
   first sound auditioned via the SDK offline renderer. Added a cross-platform
