@@ -1,15 +1,15 @@
 {
   "schema_version": "2.0.0",
   "declared_pcm_bytes": 274320,
-  "_note": "Per-colour bubble sounds: the palette maps each colour -> a distinct note that selects one sample. ONE map serves both pitch modes via the natural_pitch parameter (index 11): natural_pitch=0 (default) transposes each sample by (note - root_note); natural_pitch=1 plays every sample at its recorded pitch. Roots are 60 so colours spread in pitch when pitched. declared_pcm_bytes is editor-recomputed; samples should be mono.",
+  "_note": "Per-sample bubble sounds, now over NOTE RANGES so a chosen note re-pitches the SAME sample instead of only triggering on one key. Each sample owns a disjoint key range (so a note maps to exactly one sample) and a root_note at the centre of that range (recorded pitch); natural_pitch=0 (default) transposes by (note - root_note) within the range, natural_pitch=1 plays every sample at its recorded pitch regardless. Ranges are an octave each: BigPop 48-59 (root 54), TriplePop 60-71 (root 65), SinglePop 72-83 (root 77) — pick a library preset's note inside its sample's range. declared_pcm_bytes is editor-recomputed; samples should be mono.",
   "zones": [
-    { "id": "zone_single", "sample": "samples/SinglePop.flac", "root_note": 60, "key_low": 67, "key_high": 67,
+    { "id": "zone_single", "sample": "samples/SinglePop.flac", "root_note": 77, "key_low": 72, "key_high": 83,
       "vel_low": 1, "vel_high": 127, "loop_mode": "one_shot", "loop_start": null, "loop_end": null,
       "start_trim": 0, "gain": 1.0, "choke_group": 0, "rr_group": 0, "rr_index": 0 },
-    { "id": "zone_triple", "sample": "samples/TriplePop.flac", "root_note": 60, "key_low": 62, "key_high": 62,
+    { "id": "zone_triple", "sample": "samples/TriplePop.flac", "root_note": 65, "key_low": 60, "key_high": 71,
       "vel_low": 1, "vel_high": 127, "loop_mode": "one_shot", "loop_start": null, "loop_end": null,
       "start_trim": 0, "gain": 1.0, "choke_group": 0, "rr_group": 0, "rr_index": 0 },
-    { "id": "zone_big", "sample": "samples/BigPop.flac", "root_note": 60, "key_low": 57, "key_high": 57,
+    { "id": "zone_big", "sample": "samples/BigPop.flac", "root_note": 54, "key_low": 48, "key_high": 59,
       "vel_low": 1, "vel_high": 127, "loop_mode": "one_shot", "loop_start": null, "loop_end": null,
       "start_trim": 0, "gain": 1.0, "choke_group": 0, "rr_group": 0, "rr_index": 0 }
   ]
