@@ -2,3 +2,7 @@
 engine/engine.wasm
 *.cwasm
 *.wav
+
+# packed bundle artifacts (reproducible via pack_bundle.ps1)
+/synth_bundle/
+/dist/

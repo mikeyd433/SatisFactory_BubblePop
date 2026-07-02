@@ -13,8 +13,30 @@ SatisFactory editor + packaging tools); see `BubblePop_Spec.md`.
 - `engine/engine.c`       -- the DSP (freestanding C, compiled to wasm32, ABI v2)
 - `engine/build_engine.ps1` -- compile engine.c -> engine.wasm (needs LLVM/clang)
 - `engine/check.ps1`      -- build + run the headless harness
-- `parameters.json`       -- the 11-parameter contract (normalized 0..1, order is load-bearing)
+- `parameters.json`       -- the 12-parameter contract (normalized 0..1, order is load-bearing)
+- `starter/`              -- the authored UI/bundle, so BubblePop drops into the editor in one step
+- `pack_bundle.ps1`       -- assemble + zip a droppable `synth_bundle/` from the above
 - `BubblePop_Spec.md`     -- the frozen spec
+
+## Drop into the editor (one step)
+
+Instead of importing the engine and instrument piece by piece, pack the whole
+thing into one file and drag it in:
+
+```
+pwsh engine/build_engine.ps1   # build engine/engine.wasm (needs LLVM/clang)
+pwsh pack_bundle.ps1           # -> dist/BubblePop_bundle.zip
+```
+
+Then in the SatisFactory editor: **File ▸ Import Bundle (.zip)…** (or drag the
+zip onto the window). It rebuilds a ready-to-edit project — engine, all 12
+parameters, the bubble field, the XY pad on `pop_time`/`pop_depth`, the amp
+meter + bus, and a Default preset. See [`starter/README.md`](starter/README.md).
+
+The starter is a minimal, spec-faithful layout to get playing fast; rework it in
+the editor and Save as a `.satisfy` to make your master. (Prefer the classic
+route? **File ▸ Import Engine** still takes `engine.wasm` + `parameters.json`
+directly.)
 
 ## Build + test (headless, no DAW)
 ```

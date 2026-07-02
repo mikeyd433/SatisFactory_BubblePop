@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.0.0",
+  "workspace": "daw_ui",
+  "canvas": {
+    "reference_width": 1600,
+    "reference_height": 900,
+    "background": null
+  },
+  "elements": [
+    {
+      "id": "daw_amp",
+      "type": "meter",
+      "name": "",
+      "x": 0.45,
+      "y": 0.2,
+      "width": 0.05,
+      "height": 0.6,
+      "layer": 0,
+      "rotation": 0.0,
+      "channel": "amp",
+      "orientation": "vertical"
+    }
+  ]
+}

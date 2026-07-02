@@ -1,0 +1,79 @@
+{
+  "schema_version": "2.0.0",
+  "continuous": [
+    {
+      "parameter": "decay",
+      "mode": "cc14",
+      "cc_msb": 1,
+      "cc_lsb": 33
+    },
+    {
+      "parameter": "brightness",
+      "mode": "cc14",
+      "cc_msb": 2,
+      "cc_lsb": 34
+    },
+    {
+      "parameter": "character",
+      "mode": "cc14",
+      "cc_msb": 3,
+      "cc_lsb": 35
+    },
+    {
+      "parameter": "pop_depth",
+      "mode": "cc14",
+      "cc_msb": 4,
+      "cc_lsb": 36
+    },
+    {
+      "parameter": "pop_time",
+      "mode": "cc14",
+      "cc_msb": 5,
+      "cc_lsb": 37
+    },
+    {
+      "parameter": "attack",
+      "mode": "cc14",
+      "cc_msb": 7,
+      "cc_lsb": 39
+    },
+    {
+      "parameter": "sample_mix",
+      "mode": "cc14",
+      "cc_msb": 8,
+      "cc_lsb": 40
+    },
+    {
+      "parameter": "vel_sense",
+      "mode": "cc14",
+      "cc_msb": 9,
+      "cc_lsb": 41
+    },
+    {
+      "parameter": "reverb_mix",
+      "mode": "cc14",
+      "cc_msb": 10,
+      "cc_lsb": 42
+    },
+    {
+      "parameter": "reverb_size",
+      "mode": "cc14",
+      "cc_msb": 11,
+      "cc_lsb": 43
+    },
+    {
+      "parameter": "level",
+      "mode": "cc14",
+      "cc_msb": 12,
+      "cc_lsb": 44
+    },
+    {
+      "parameter": "natural_pitch",
+      "mode": "cc14",
+      "cc_msb": 13,
+      "cc_lsb": 45
+    }
+  ],
+  "arrays": [],
+  "pads": []
+}

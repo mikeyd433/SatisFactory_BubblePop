@@ -1,0 +1,27 @@
+{
+  "schema_version": "2.0.0",
+  "categories": [
+    "Init"
+  ],
+  "presets": [
+    {
+      "id": "default",
+      "name": "Default",
+      "category": "Init",
+      "values": {
+        "decay": 0.4,
+        "brightness": 0.55,
+        "character": 0.3,
+        "pop_depth": 0.35,
+        "pop_time": 0.3,
+        "attack": 0.05,
+        "sample_mix": 0.0,
+        "vel_sense": 0.5,
+        "reverb_mix": 0.22,
+        "reverb_size": 0.5,
+        "level": 0.8,
+        "natural_pitch": 0.0
+      }
+    }
+  ]
+}

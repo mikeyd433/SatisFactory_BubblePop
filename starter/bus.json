@@ -1,0 +1,11 @@
+{
+  "schema_version": "2.0.0",
+  "channels": [
+    {
+      "id": "amp",
+      "name": "Output level",
+      "source": "engine_output",
+      "index": 0
+    }
+  ]
+}

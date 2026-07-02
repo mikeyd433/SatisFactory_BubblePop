@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.0.0",
+  "workspace": "phone_ui",
+  "canvas": {
+    "reference_width": 1080,
+    "reference_height": 2400,
+    "background": null
+  },
+  "elements": [
+    {
+      "id": "pops",
+      "type": "bubble_field",
+      "name": "",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0,
+      "layer": 0,
+      "rotation": 0.0,
+      "field": {
+        "max_bubbles": 24,
+        "seed": 0,
+        "emitters": [
+          {
+            "source": "point",
+            "edge": "bottom",
+            "x": 0.5,
+            "y": 0.95,
+            "spawn_rate": 2.0,
+            "spawn_timing": "poisson",
+            "motion": "buoyancy",
+            "drift_speed": 0.08,
+            "wobble": 0.3,
+            "edge_behavior": "despawn",
+            "size_min": 0.04,
+            "size_max": 0.1,
+            "velocity_curve": "linear",
+            "velocity_min": 1,
+            "velocity_max": 127,
+            "lifetime": 6.0,
+            "palette": [
+              {
+                "color": "#66CCFF",
+                "note": 60,
+                "weight": 1.0,
+                "asset": null
+              },
+              {
+                "color": "#FF66AA",
+                "note": 64,
+                "weight": 1.0,
+                "asset": null
+              },
+              {
+                "color": "#FFCC33",
+                "note": 67,
+                "weight": 1.0,
+                "asset": null
+              }
+            ],
+            "asset": null,
+            "angle": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "xy",
+      "type": "xy_pad",
+      "name": "",
+      "x": 0.08,
+      "y": 0.62,
+      "width": 0.6,
+      "height": 0.3,
+      "layer": 1,
+      "rotation": 0.0,
+      "background_asset": null,
+      "thumb_asset": null,
+      "x_axis": {
+        "parameter": "pop_time",
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      "y_axis": {
+        "parameter": "pop_depth",
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      "boundary": "clamp",
+      "return_to_center": false
+    },
+    {
+      "id": "amp_meter",
+      "type": "meter",
+      "name": "",
+      "x": 0.9,
+      "y": 0.12,
+      "width": 0.06,
+      "height": 0.6,
+      "layer": 2,
+      "rotation": 0.0,
+      "channel": "amp",
+      "orientation": "vertical"
+    }
+  ]
+}
