@@ -11,27 +11,31 @@ SatisFactory editor + packaging tools); see `BubblePop_Spec.md`.
 
 ## Layout
 - `engine/engine.c`       -- the DSP (freestanding C, compiled to wasm32, ABI v2)
-- `engine/build_engine.ps1` -- compile engine.c -> engine.wasm (needs LLVM/clang)
+- `engine/wasm_builtins.c` -- freestanding `mem*` shims for the `-nostdlib` build
+- `engine/build_engine.ps1` / `engine/build_engine.sh` -- compile -> `engine.wasm` (Windows / Linux+macOS)
 - `engine/check.ps1`      -- build + run the headless harness
 - `parameters.json`       -- the 12-parameter contract (normalized 0..1, order is load-bearing)
 - `starter/`              -- the authored UI/bundle, so BubblePop drops into the editor in one step
-- `pack_bundle.ps1`       -- assemble + zip a droppable `synth_bundle/` from the above
+- `make_bundle.sh` / `make_bundle.ps1` -- **one shot**: build the engine, then zip a droppable bundle
+- `pack_bundle.ps1`       -- pack an already-built engine into a droppable `synth_bundle/`
 - `BubblePop_Spec.md`     -- the frozen spec
 
 ## Drop into the editor (one step)
 
-Instead of importing the engine and instrument piece by piece, pack the whole
-thing into one file and drag it in:
+One command builds the engine and zips a droppable bundle:
 
 ```
-pwsh engine/build_engine.ps1   # build engine/engine.wasm (needs LLVM/clang)
-pwsh pack_bundle.ps1           # -> dist/BubblePop_bundle.zip
+bash make_bundle.sh     # Linux / macOS  (needs clang w/ the wasm32 target + wasm-ld)
+pwsh make_bundle.ps1    # Windows        (needs LLVM/clang)
+# -> dist/BubblePop_bundle.zip
 ```
 
 Then in the SatisFactory editor: **File ▸ Import Bundle (.zip)…** (or drag the
 zip onto the window). It rebuilds a ready-to-edit project — engine, all 12
 parameters, the bubble field, the XY pad on `pop_time`/`pop_depth`, the amp
 meter + bus, and a Default preset. See [`starter/README.md`](starter/README.md).
+
+*(Prefer the steps by hand? `build_engine.{sh,ps1}` then `pack_bundle.ps1`.)*
 
 The starter is a minimal, spec-faithful layout to get playing fast; rework it in
 the editor and Save as a `.satisfy` to make your master. (Prefer the classic
@@ -40,7 +44,7 @@ directly.)
 
 ## Build + test (headless, no DAW)
 ```
-pwsh engine/build_engine.ps1            # -> engine/engine.wasm
+pwsh engine/build_engine.ps1            # -> engine/engine.wasm   (Linux/macOS: bash engine/build_engine.sh)
 pwsh engine/check.ps1                   # build, then run the harness
 ```
 The harness is `SatisFactoryBubblePopTests` in the sibling `SatisFactory_VST3` repo: it loads

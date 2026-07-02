@@ -1,5 +1,14 @@
 # BubblePop - changes beyond the frozen spec
 
+- **2026-07-02 - one-command bundle + cross-platform build.** `make_bundle.sh` /
+  `make_bundle.ps1` build `engine.wasm` and zip a droppable bundle in one step
+  (`-> dist/BubblePop_bundle.zip`). Added `engine/build_engine.sh` (Linux/macOS
+  companion to the `.ps1`) and `engine/wasm_builtins.c` — freestanding `memset`/
+  `memcpy`/`memmove`/`memcmp` shims that modern clang's aggregate-init lowering
+  needs under `-nostdlib` (dead-stripped when unused, so `engine.wasm` is
+  unchanged where they aren't). engine.c is untouched. Verified: a real
+  clang-18 build links with no imports, exports the full ABI v2 surface, and the
+  zipped bundle re-imports as a runnable project through the editor's importer.
 - **2026-07-02 - droppable bundle (`starter/` + `pack_bundle.ps1`).** Added the authored
   half of a SatisFactory `synth_bundle/` (the phone UI — bubble field + XY pad on
   `pop_time`/`pop_depth` + amp meter — plus `daw_ui`, `bus.json`, `manifest.json`, a
